@@ -446,7 +446,18 @@ function SupaDB(cfg) {
       const r = chk(await sb.from(t).delete().eq(key, id).select(key));
       if (!r || !r.length) throw new AppError('Registro não encontrado ou sem permissão.', '42501');
     },
-    async rpc(fn, args) { return chk(await sb.rpc(fn, args || {})); }
+    async rpc(fn, args) { return chk(await sb.rpc(fn, args || {})); },
+    /* criar contas e redefinir senhas: Edge Function "gerenciar-usuarios" (valida diretoria no servidor) */
+    async admin(body) {
+      const r = await sb.functions.invoke('gerenciar-usuarios', { body });
+      if (r.error) {
+        let msg = '';
+        try { const j = await r.error.context.json(); msg = j && j.error; } catch (e) { }
+        if (!msg && /Failed to send|fetch|Load failed/i.test(String(r.error.message))) msg = 'Não foi possível falar com a função "gerenciar-usuarios". Confira se ela foi publicada no Supabase (Edge Functions).';
+        throw new AppError(msg || 'Não foi possível concluir. Tente de novo.');
+      }
+      return r.data;
+    }
   };
 }
 
@@ -609,8 +620,16 @@ function DemoDB() {
       }
       throw new AppError('Função desconhecida: ' + fn);
     },
-    /* só na demonstração: criar usuário (no Supabase isto é feito no painel Authentication) */
-    _novoUsuario(nome, email) { const id = uuid(); T.perfis.push({ id, nome, email, papel: 'pendente', ativo: true, criado_em: now() }); audit('criação', 'perfis', id, null, { papel: 'pendente' }); }
+    async admin(b) {
+      if (!dir()) deny('Acesso negado: somente a diretoria.');
+      if (b.acao === 'criar') {
+        if (T.perfis.some(p => p.email === String(b.email).toLowerCase())) throw new AppError('Já existe uma conta com este e-mail.');
+        const id = uuid(); T.perfis.push({ id, nome: b.nome, email: String(b.email).toLowerCase(), papel: b.papel || 'pendente', ativo: true, criado_em: now() });
+        audit('criação de usuário', 'perfis', id, null, { papel: b.papel }); return { ok: true, id };
+      }
+      if (b.acao === 'senha') { if (b.id === uid) throw new AppError('Para trocar a sua própria senha, use “Esqueci minha senha” na tela de login.'); audit('redefinição de senha', 'perfis', b.id, null, {}); return { ok: true }; }
+      throw new AppError('Ação desconhecida.');
+    }
   };
 }
 
@@ -1640,12 +1659,12 @@ Object.assign(ACTIONS, {
    ===================================================================== */
 async function vAcessos(v) {
   if (!isDir()) { v.innerHTML = noAccess('Área exclusiva da diretoria.'); return; }
-  head('Gestão de acessos', 'Usuários, vínculos de apadrinhamento, configurações e auditoria', DB.demo ? '<button class="btn red" data-act="newUserDemo">' + ic('plus') + 'Novo usuário</button>' : '');
+  head('Gestão de acessos', 'Usuários, vínculos de apadrinhamento, configurações e auditoria', '<button class="btn red" data-act="newUser">' + ic('plus') + 'Novo usuário</button>');
   const ps = S.data.perfis.slice().sort((a, b) => (a.papel === 'pendente' ? 0 : 1) - (b.papel === 'pendente' ? 0 : 1) || a.nome.localeCompare(b.nome, 'pt-BR'));
-  let h = DB.demo ? '' : '<div class="note small"><b>Como criar contas:</b> no painel do Supabase, abra <i>Authentication → Users → Add user</i> (ou <i>Invite</i>). A conta aparece aqui como “Aguardando liberação”; defina o perfil e ela passa a ter acesso. Para encerrar o acesso de alguém, desative a conta: o bloqueio vale na próxima requisição.</div>';
-  h += '<div class="card mt"><div class="hd"><h3>Usuários</h3><span class="muted">Ninguém altera o próprio perfil</span></div><div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Afilhados</th><th>Acesso</th></tr></thead><tbody>' +
+  let h = '<div class="note small"><b>Contas:</b> use <b>Novo usuário</b> para criar o acesso de alguém e <b>Redefinir senha</b> quando a pessoa esquecer. Envie a senha provisória por mensagem privada; a pessoa pode trocá-la em “Esqueci minha senha”. Para encerrar o acesso de alguém, desative a conta: o bloqueio vale na próxima ação dela no app.</div>';
+  h += '<div class="card mt"><div class="hd"><h3>Usuários</h3><span class="muted">Ninguém altera o próprio perfil</span></div><div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Afilhados</th><th>Acesso</th><th>Senha</th></tr></thead><tbody>' +
     ps.map(p => { const self = p.id === S.me.id, n = S.data.membros.filter(m => m.padrinho_id === p.id).length;
-      return '<tr><td><div class="row nowrap">' + avatar(p.nome, 'sm') + '<b>' + esc(p.nome) + '</b>' + (self ? '<span class="pill nodot">você</span>' : '') + '</div></td><td class="small">' + esc(p.email || '') + '</td><td>' + (self ? esc(ROLE[p.papel]) : '<select class="inp" style="min-height:32px;padding:4px 8px;width:auto" data-papel="' + p.id + '" aria-label="Perfil de ' + esc(p.nome) + '">' + Object.keys(ROLE).map(r => '<option value="' + r + '"' + (r === p.papel ? ' selected' : '') + '>' + ROLE[r] + '</option>').join('') + '</select>') + '</td><td>' + n + '</td><td>' + (self ? '<span class="pill p-ok">ativo</span>' : '<button class="btn sm ' + (p.ativo ? '' : 'red') + '" data-act="toggleAtivo" data-id="' + p.id + '">' + (p.ativo ? 'Desativar' : 'Reativar') + '</button>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+      return '<tr><td><div class="row nowrap">' + avatar(p.nome, 'sm') + '<b>' + esc(p.nome) + '</b>' + (self ? '<span class="pill nodot">você</span>' : '') + '</div></td><td class="small">' + esc(p.email || '') + '</td><td>' + (self ? esc(ROLE[p.papel]) : '<select class="inp" style="min-height:32px;padding:4px 8px;width:auto" data-papel="' + p.id + '" aria-label="Perfil de ' + esc(p.nome) + '">' + Object.keys(ROLE).map(r => '<option value="' + r + '"' + (r === p.papel ? ' selected' : '') + '>' + ROLE[r] + '</option>').join('') + '</select>') + '</td><td>' + n + '</td><td>' + (self ? '<span class="pill p-ok">ativo</span>' : '<button class="btn sm ' + (p.ativo ? '' : 'red') + '" data-act="toggleAtivo" data-id="' + p.id + '">' + (p.ativo ? 'Desativar' : 'Reativar') + '</button>') + '</td><td>' + (self ? '<span class="small muted">use “Esqueci minha senha”</span>' : '<button class="btn sm" data-act="resetSenha" data-id="' + p.id + '">' + ic('key') + 'Redefinir</button>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
   const rs = responsaveis();
   h += '<div class="card mt"><div class="hd"><h3>Vínculos de apadrinhamento</h3><span class="muted">média recomendada: cerca de 5 afilhados por responsável (configurável)</span></div>' + hbars(rs.map(p => ({ l: p.nome, v: S.data.membros.filter(m => m.padrinho_id === p.id && !['Desligado', 'Alumni'].includes(m.status)).length }))) +
     '<div class="tw mt"><table><thead><tr><th>Membro</th><th>Status</th><th>Responsável</th></tr></thead><tbody>' + S.data.membros.map(m => '<tr><td>' + esc(m.nome) + '</td><td>' + pill(m.status, STATUS_MEMBRO) + '</td><td><select class="inp" style="min-height:32px;padding:4px 8px" data-vinc="' + m.id + '" aria-label="Responsável por ' + esc(m.nome) + '"><option value="">Sem responsável</option>' + rs.map(p => '<option value="' + p.id + '"' + (p.id === m.padrinho_id ? ' selected' : '') + '>' + esc(p.nome) + '</option>').join('') + (m.padrinho_id && !rs.some(p => p.id === m.padrinho_id) ? '<option selected value="' + m.padrinho_id + '">' + esc(pnome(m.padrinho_id)) + ' (desativado)</option>' : '') + '</select></td></tr>').join('') + '</tbody></table></div></div>';
@@ -1681,8 +1700,42 @@ document.addEventListener('change', e => {
 });
 Object.assign(ACTIONS, {
   toggleAtivo: d => { const p = perfil(d.id); confirmBox((p.ativo ? 'Desativar ' : 'Reativar ') + p.nome, p.ativo ? 'A pessoa perde o acesso a todos os dados imediatamente. Os afilhados continuam vinculados até você redistribuí-los.' : 'A pessoa volta a acessar os membros vinculados a ela.', p.ativo ? 'Desativar' : 'Reativar', () => act(() => DB.update('perfis', p.id, { ativo: !p.ativo }), 'Acesso atualizado.'), p.ativo); },
-  newUserDemo: () => formModal('Novo usuário (demonstração)', 'No Supabase, contas são criadas em Authentication → Users. Aqui simulamos o resultado: a conta nasce sem acesso até você definir o perfil.', [{ k: 'nome', l: 'Nome', req: 1, full: 1 }, { k: 'email', l: 'E-mail', t: 'email', req: 1, full: 1 }], {}, o => { DB._novoUsuario(o.nome, o.email); return act(async () => { }, 'Usuário criado. Defina o perfil na tabela.'); })
+  newUser: () => formModal('Novo usuário', 'A conta já nasce confirmada. Copie a senha provisória e envie à pessoa por mensagem privada.', [
+    { k: 'nome', l: 'Nome completo', req: 1, full: 1, max: 120, minlen: 3 },
+    { k: 'email', l: 'E-mail', t: 'email', req: 1, full: 1, max: 200 },
+    { k: 'papel', l: 'Perfil de acesso', t: 'sel', o: [['gerente', 'Gerente'], ['assessor', 'Assessor(a)'], ['diretor', 'Diretor(a) de Gestão de Pessoas'], ['pendente', 'Sem acesso por enquanto']] },
+    { k: 'senha', l: 'Senha provisória', req: 1, max: 72, minlen: 10, help: 'Gerada automaticamente. Pode trocar, com pelo menos 10 caracteres.' }
+  ], { papel: 'gerente', senha: gerarSenha() }, async o => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) { const fe = $('#mf [data-f="email"]'); fe.classList.add('err'); fe.querySelector('.msg').textContent = 'E-mail inválido.'; return false; }
+    try { await DB.admin({ acao: 'criar', nome: o.nome, email: o.email, papel: o.papel, senha: o.senha }); }
+    catch (e) { toast(friendly(e), true); return false; }
+    await loadAll(); render();
+    setTimeout(() => credBox('Conta criada', o.nome, o.email, o.senha), 50);
+  }, { save: 'Criar conta' }),
+  resetSenha: d => {
+    const p = perfil(d.id);
+    formModal('Redefinir senha de ' + p.nome, 'A senha antiga deixa de valer. Envie a nova por mensagem privada.', [
+      { k: 'senha', l: 'Nova senha provisória', req: 1, max: 72, minlen: 10, help: 'Gerada automaticamente. Pode trocar, com pelo menos 10 caracteres.' }
+    ], { senha: gerarSenha() }, async o => {
+      try { await DB.admin({ acao: 'senha', id: p.id, senha: o.senha }); }
+      catch (e) { toast(friendly(e), true); return false; }
+      if (isDir()) S.data.auditoria = await DB.audit(300);
+      setTimeout(() => credBox('Senha redefinida', p.nome, p.email, o.senha), 50);
+    }, { save: 'Redefinir senha' });
+  }
 });
+function gerarSenha() {
+  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', r = new Uint32Array(12);
+  crypto.getRandomValues(r);
+  return Array.from(r, x => a[x % a.length]).join('');
+}
+function credBox(title, nome, email, senha) {
+  const txt = 'Acesso ao Alfa Pessoas\nEndereço: ' + location.href.split('#')[0] + '\nE-mail: ' + email + '\nSenha provisória: ' + senha + '\nTroque a senha em “Esqueci minha senha” na tela de login.';
+  modal('<h2>' + esc(title) + '</h2><p class="lead">Envie estes dados para <b>' + esc(nome) + '</b> por mensagem privada. Depois de fechar, a senha não aparece de novo.</p>' +
+    '<div class="item"><div class="kv" style="margin-top:0"><div><span>E-mail</span>' + esc(email) + '</div><div><span>Senha provisória</span><b style="font:600 16px ui-monospace,Menlo,monospace">' + esc(senha) + '</b></div></div></div>' +
+    '<div class="foot"><button class="btn" id="credCopy">' + ic('file') + 'Copiar mensagem</button><button class="btn pri" data-act="close">Pronto</button></div>');
+  $('#credCopy').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Mensagem copiada.'); } catch (e) { toast('Não consegui copiar. Anote os dados manualmente.', true); } };
+}
 
 /* =====================================================================
    10. BACKUP E EXPORTAÇÃO
