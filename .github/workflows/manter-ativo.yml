@@ -1,0 +1,16 @@
+# Mantém o projeto gratuito do Supabase ativo: chama a função "ping"
+# (que só responde "ok") a cada 3 dias. Não lê nem envia dados.
+name: Manter Supabase ativo
+on:
+  schedule:
+    - cron: "17 12 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar o Supabase
+        run: |
+          curl -fsS -X POST "https://sprdixyxfsfiizoyfznr.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_xhYVuPtVEUMrPlcMX9RORw_0FHiyxCG" \
+            -H "Content-Type: application/json" -d '{}'
