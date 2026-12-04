@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Alfa Pessoas · Gestão de Pessoas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — preencha com os dados do projeto Supabase
+   (Supabase → Project Settings → API: "Project URL" e "anon public key").
+   A chave "anon" pode ficar no arquivo: a segurança vem das regras do
+   banco (schema.sql). NUNCA coloque aqui a chave "service_role".
+   Com os dois campos em branco, o app abre em MODO DEMONSTRAÇÃO.
+   ===================================================================== */
+window.ALFA_CONFIG = {
+  supabaseUrl: 'https://sprdixyxfsfiizoyfznr.supabase.co',
+  supabaseAnonKey: 'sb_publishable_xhYVuPtVEUMrPlcMX9RORw_0FHiyxCG'
+};
+</script>
+<style>:root{
+  --red:#D3122B;--red-d:#A50E22;--red-s:#FDECEE;--red-l:#F7C5CC;
+  --ink:#17161E;--ink2:#3C3B47;--grey:#6E6D7C;--grey2:#9A99A8;--line:#E8E8F0;--line2:#F0F0F6;
+  --bg:#F4F4F9;--card:#FFFFFF;
+  --ok:#17804D;--ok-s:#E5F5EC;--warn:#A86A06;--warn-s:#FFF4DC;--info:#2D63D8;--info-s:#EAF0FE;
+  --pur:#6D4AE8;--pur-s:#F0ECFF;--teal:#0F7C80;--teal-s:#E2F4F4;
+  --r:16px;--r-sm:10px;--sh:0 1px 2px rgba(23,22,30,.04),0 4px 16px rgba(23,22,30,.05);
+  --display:"Space Grotesk","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+a{color:var(--red)}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100%;display:grid;grid-template-columns:1.05fr 1fr}
+.lg-art{position:relative;overflow:hidden;background:linear-gradient(140deg,#1B1A22 0%,#2A1219 55%,#D3122B 130%);color:#fff;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.lg-art:after{content:"";position:absolute;right:-120px;bottom:-140px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+.lg-logo{display:flex;align-items:center;gap:10px;font:700 22px var(--display)}
+.lg-logo .mk{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-size:20px}
+.lg-art h2{font-size:clamp(30px,4.2vw,50px);max-width:13ch;letter-spacing:-.03em}
+.lg-art p{max-width:42ch;color:#E5DEE0;margin-top:14px;font-size:15.5px}
+.lg-feats{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.lg-feats span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-size:12.5px}
+.lg-side{display:flex;align-items:center;justify-content:center;padding:40px 28px;min-width:0}
+.lg-box{width:min(400px,100%);display:flex;flex-direction:column;gap:16px}
+.lg-box h1{font-size:28px}
+.lg-box .sub{color:var(--grey)}
+.persona{display:flex;gap:12px;align-items:center;text-align:left;width:100%;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.persona:hover{border-color:var(--red)}
+.persona b{display:block}
+.persona small{color:var(--grey)}
+
+/* ---------- SHELL ---------- */
+#app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100%}
+aside{background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px 14px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 18px}
+.brand .mk{width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 18px var(--display)}
+.brand b{font:700 18px var(--display);letter-spacing:-.02em}
+.brand small{display:block;color:var(--grey);font-size:11.5px;line-height:1.2}
+.navlbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--grey2);padding:12px 10px 6px}
+nav{display:flex;flex-direction:column;gap:2px;flex:1}
+nav button{all:unset;box-sizing:border-box;display:flex;gap:11px;align-items:center;cursor:pointer;padding:9px 10px;border-radius:10px;color:var(--ink2);font-size:14px;position:relative}
+nav button:hover{background:var(--line2)}
+nav button[aria-current=page]{background:var(--red-s);color:var(--red-d);font-weight:600}
+nav button[aria-current=page]:before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+nav button .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+nav button:focus-visible{outline:2px solid var(--red)}
+.me{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:14px 6px 2px;margin-top:10px}
+.me .nm{min-width:0;flex:1}
+.me b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{color:var(--grey);font-size:12px}
+.iconbtn{all:unset;cursor:pointer;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--grey)}
+.iconbtn:hover{background:var(--line2);color:var(--ink)}
+main{min-width:0;padding:22px 28px 64px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:26px}
+.top .sub{color:var(--grey);margin-top:2px;font-size:14px}
+.top-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;min-width:230px;color:var(--grey)}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0;color:var(--ink)}
+.chip-date{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.menu-btn{display:none}
+.demo-bar{background:#1B1A22;color:#fff;font-size:13px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo-bar b{color:#FFB3BD}
+
+/* ---------- BOTÕES ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;font-weight:600;font-size:13.5px;white-space:nowrap;min-height:38px}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:#000}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.sm{padding:4px 10px;font-size:12.5px;min-height:30px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--grey)}
+.btn.ghost:hover{background:var(--line2);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg.i{width:16px;height:16px}
+
+/* ---------- CARTÕES ---------- */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(280px,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0;box-shadow:var(--sh)}
+.card>h3,.card .hd h3{font-size:16px}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card .hd .muted{font-size:12.5px}
+.mt{margin-top:16px}
+.kpi{border-radius:var(--r);padding:16px 16px 14px;min-width:0;border:1px solid transparent;position:relative;overflow:hidden}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.7);margin-bottom:12px}
+.kpi .n{font:700 30px/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .l{margin-top:6px;font-size:13px;font-weight:600}
+.kpi .h{font-size:12px;opacity:.75;margin-top:2px}
+.k-red{background:var(--red-s);color:var(--red-d)}.k-ok{background:var(--ok-s);color:var(--ok)}
+.k-info{background:var(--info-s);color:var(--info)}.k-pur{background:var(--pur-s);color:var(--pur)}
+.k-warn{background:var(--warn-s);color:var(--warn)}.k-teal{background:var(--teal-s);color:var(--teal)}
+.k-dark{background:#1B1A22;color:#fff}.k-dark .ic{background:rgba(255,255,255,.12)}
+.hero{border-radius:var(--r);padding:22px 24px;color:#fff;background:linear-gradient(120deg,#1B1A22 0%,#3A1520 55%,#D3122B 120%);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden;margin-bottom:16px}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+.hero h2{font-size:22px}
+.hero p{color:#EBDFE2;margin-top:4px;max-width:60ch}
+.hero .btn{position:relative;z-index:1}
+
+/* pílulas e etiquetas */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.pill.nodot:before{display:none}
+.p-ok{background:var(--ok-s);color:var(--ok)}.p-red{background:var(--red-s);color:var(--red-d)}
+.p-warn{background:var(--warn-s);color:var(--warn)}.p-info{background:var(--info-s);color:var(--info)}
+.p-pur{background:var(--pur-s);color:var(--pur)}.p-dark{background:#1B1A22;color:#fff}.p-grey{background:var(--line2);color:var(--grey)}
+.lvl{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px}
+.lvl1{background:#1B1A22;color:#fff}.lvl2{background:var(--pur-s);color:var(--pur)}.lvl3{background:var(--teal-s);color:var(--teal)}
+
+.muted{color:var(--grey)}.small{font-size:12.5px}.strong{font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.nowrap{flex-wrap:nowrap}
+.stack{display:flex;flex-direction:column;gap:10px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.bar{height:8px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.bar.ok i{background:var(--ok)}
+.empty{padding:26px 18px;text-align:center;color:var(--grey);border:1.5px dashed var(--line);border-radius:var(--r);background:var(--card)}
+.note{background:var(--info-s);color:#1E438F;border-radius:12px;padding:11px 14px;font-size:13px}
+.note.warn{background:var(--warn-s);color:#7A4D05}
+.note.dark{background:#1B1A22;color:#EDE8EA}
+.note b{color:inherit}
+
+/* avatar */
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--display);color:#fff;flex:none;letter-spacing:.02em}
+.av.lg{width:64px;height:64px;font-size:22px;border-radius:18px}
+.av.sm{width:28px;height:28px;font-size:11px}
+
+/* lista de membros (estilo mestre-detalhe) */
+.md{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.mlist{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh);position:sticky;top:16px;max-height:calc(100vh - 120px);overflow:auto}
+.mlist .filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;border-radius:12px;border:1px solid transparent}
+.mi:hover{background:var(--line2)}
+.mi[aria-current=true]{background:var(--red-s);border-color:var(--red-l)}
+.mi .nm{flex:1;min-width:0}
+.mi b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi small{display:block;color:var(--grey);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.mcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh);min-width:0}
+.mcard:hover{border-color:var(--red-l)}
+.mcard .who{display:flex;gap:11px;align-items:center;min-width:0}
+.mcard .who div{min-width:0}
+.mcard b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* perfil */
+.phead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.phead .t{flex:1;min-width:200px}
+.phead h2{font-size:24px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:18px 0 16px;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;padding:9px 12px;font-size:13.5px;color:var(--grey);border-bottom:2px solid transparent;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.meta span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--grey2);margin-bottom:2px}
+.meta b{font-weight:600}
+
+/* metas / itens */
+.item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--card)}
+.item+.item{margin-top:10px}
+.item h4{font-size:14.5px;font-family:var(--body);font-weight:600}
+.item .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px;margin-top:10px;font-size:13px}
+.item .kv span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey2)}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* linha do tempo */
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;padding:0 0 16px}
+.tl .ev:before{content:"";position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.tl .ev.c-ok:before{border-color:var(--ok)}.tl .ev.c-info:before{border-color:var(--info)}.tl .ev.c-pur:before{border-color:var(--pur)}.tl .ev.c-dark:before{border-color:#1B1A22}
+.tl .ev small{color:var(--grey)}
+
+/* trilha de carreira */
+.path{display:flex;gap:0;overflow-x:auto;padding:6px 2px 12px}
+.step{flex:1 0 170px;position:relative;padding:0 10px 0 0}
+.step .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--display);background:var(--line2);color:var(--grey);border:2px solid var(--line);position:relative;z-index:1}
+.step.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.now .dot{background:var(--red);border-color:var(--red);color:#fff}
+.step:after{content:"";position:absolute;top:14px;left:30px;right:0;height:2px;background:var(--line)}
+.step.done:after{background:var(--ok)}
+.step:last-child:after{display:none}
+.step b{display:block;margin-top:10px;font-size:13.5px}
+.step small{display:block;color:var(--grey);font-size:12px}
+
+/* tabelas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;padding:10px 12px;font-weight:600;color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.05em;background:#FAFAFD;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line2);vertical-align:middle}
+tr:first-child td{border-top:0}
+
+/* formulários */
+.inp,.field input,.field select,.field textarea,.filters input,.filters select{padding:9px 11px;border:1px solid #D9D8E3;border-radius:10px;background:#fff;width:100%;min-height:40px}
+.filters input{flex:1;min-width:150px;width:auto}
+.filters select{width:auto}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.field label .req{color:var(--red)}
+.field .help{font-size:12px;color:var(--grey)}
+.field textarea{min-height:84px;resize:vertical}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--red);background:#FFF8F9}
+.field .msg{font-size:12px;color:var(--red-d);font-weight:600}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formsec{grid-column:1/-1;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--grey2);margin-top:6px;border-top:1px solid var(--line);padding-top:12px}
+
+/* modal e toast */
+#modal{position:fixed;inset:0;background:rgba(23,22,30,.5);backdrop-filter:blur(2px);display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow:auto;z-index:60}
+.sheet{background:var(--card);border-radius:18px;width:min(720px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h2{font-size:20px;margin-bottom:4px}
+.sheet .lead{color:var(--grey);margin-bottom:16px;font-size:13.5px}
+.sheet .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#1B1A22;color:#fff;padding:11px 16px;border-radius:12px;z-index:80;font-size:13.5px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.err{background:var(--red-d)}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--grey)}
+
+/* gráficos */
+.chart{width:100%;height:auto;display:block}
+.chart text{font:11px var(--body);fill:var(--grey)}
+.hbar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 52px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.hbar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.stackbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line2)}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin-top:10px;color:var(--ink2)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ring{width:56px;height:56px;flex:none}
+
+/* responsivo */
+@media (max-width:1100px){.g21{grid-template-columns:1fr}.md{grid-template-columns:1fr}.md .mlist{display:none}}
+@media (max-width:860px){
+  #login{grid-template-columns:1fr}
+  .lg-art{padding:28px 24px;gap:22px}
+  #app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;left:0;top:0;bottom:0;width:274px;z-index:50;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  aside.open{transform:none}
+  main{padding:14px 14px 70px}
+  .menu-btn{display:grid}
+  .top h1{font-size:21px}
+  .search{min-width:0;flex:1}
+  .chip-date{display:none}
+  .form{grid-template-columns:1fr}
+  .hbar{grid-template-columns:minmax(80px,120px) 1fr 44px}
+  .kpi .n{font-size:26px}
+  .item .row.nowrap{flex-wrap:wrap}
+  .md .card .phead .row{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  aside,.top-r,.menu-btn,.tabs,.no-print,.demo-bar{display:none!important}
+  #app{display:block}main{padding:0}body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo-bar hide" role="note"><b>Modo demonstração</b> Dados fictícios, só nesta aba, sem segurança real. Configure o Supabase para uso oficial.</div>
+
+<div id="login" class="hide">
+  <div class="lg-art">
+    <div class="lg-logo"><span class="mk">α</span>Alfa Pessoas</div>
+    <div><h2>Desenvolvimento de cada membro, do trainee à diretoria.</h2>
+      <p>PDI, plano de carreira, feedbacks, conquistas e acompanhamento individual da Diretoria de Gestão de Pessoas, com acesso definido pelo apadrinhamento.</p></div>
+    <div class="lg-feats"><span>PDI com histórico</span><span>Trajetória visual</span><span>Feedbacks e conquistas</span><span>Acompanhamento confidencial</span><span>LGPD</span></div>
+  </div>
+  <div class="lg-side"><div class="lg-box" id="lgBox"></div></div>
+</div>
+
+<div id="app" class="hide">
+  <aside id="side" aria-label="Menu principal">
+    <div class="brand"><span class="mk">α</span><div><b>Alfa Pessoas</b><small id="spaceName">Empresa Júnior Alfa</small></div></div>
+    <div class="navlbl">Módulos</div>
+    <nav id="nav"></nav>
+    <div class="me" id="meBox"></div>
+  </aside>
+  <main>
+    <div class="top">
+      <div class="row nowrap" style="min-width:0">
+        <button class="iconbtn menu-btn" id="menuBtn" aria-label="Abrir menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <div style="min-width:0"><h1 id="pageTitle"></h1><p class="sub" id="pageSub"></p></div>
+      </div>
+      <div class="top-r">
+        <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input id="gsearch" type="search" placeholder="Buscar membro, cargo ou área" aria-label="Buscar membros"></label>
+        <span class="chip-date" id="todayChip"></span>
+        <div class="row" id="pageActions"></div>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div id="modal" class="hide"></div>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
+<script>
+/* =====================================================================
+   ALFA PESSOAS — núcleo: utilitários, ícones e camada de dados
+   ===================================================================== */
+'use strict';
+
+/* ---------- utilitários ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+const pad = n => String(n).padStart(2, '0');
+const isoDate = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => isoDate(new Date());
+const addDays = (iso, n) => { const d = iso ? new Date(iso + 'T12:00:00') : new Date(); d.setDate(d.getDate() + n); return isoDate(d); };
+const fmt = d => { if (!d) return '—'; const s = String(d).slice(0, 10).split('-'); return s.length === 3 ? s[2] + '/' + s[1] + '/' + s[0] : d; };
+const fmtDT = d => { if (!d) return '—'; const x = new Date(d); return isNaN(x) ? d : fmt(isoDate(x)) + ' ' + pad(x.getHours()) + ':' + pad(x.getMinutes()); };
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const monthLbl = ym => { const [y, m] = ym.split('-'); return MESES[+m - 1] + '/' + y.slice(2); };
+const initials = n => String(n || '?').trim().split(/\s+/).filter(Boolean).map(p => p[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('').toUpperCase();
+const AV_COLORS = ['#D3122B', '#6D4AE8', '#2D63D8', '#0F7C80', '#17804D', '#A86A06', '#B23A84', '#3C3B47'];
+const avColor = s => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV_COLORS[h % AV_COLORS.length]; };
+const avatar = (name, cls = '') => '<span class="av ' + cls + '" style="background:' + avColor(name) + '" aria-hidden="true">' + esc(initials(name)) + '</span>';
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/* ---------- ícones (traço) ---------- */
+const ICONS = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  target: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  path: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8',
+  chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  chart: 'M3 3v18h18M7 15l4-4 3 3 5-6',
+  key: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+  plus: 'M12 5v14M5 12h14',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+  cal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  logout: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+  edit: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  trash: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+  back: 'M19 12H5M12 19l-7-7 7-7',
+  menu: 'M3 6h18M3 12h18M3 18h18',
+  check: 'M20 6L9 17l-5-5',
+  alert: 'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  lock: 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
+  print: 'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',
+  swap: 'M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16',
+  eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  star: 'M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
+  x: 'M18 6L6 18M6 6l12 12'
+};
+const ic = (n, extra = '') => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ' + extra + '><path d="' + ICONS[n] + '"/></svg>';
+
+/* ---------- erros amigáveis ---------- */
+class AppError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
+function friendly(e) {
+  const m = String((e && (e.message || e.error_description)) || e || '');
+  const code = e && e.code;
+  if (code === '42501' || /row-level security|permission denied|Acesso negado/i.test(m)) return 'Você não tem permissão para esta ação.' + (/Acesso negado|permission/i.test(m) ? '' : '');
+  if (code === '23514' || /check constraint/i.test(m)) {
+    if (/pdi_metas_check1/.test(m)) return 'Para concluir uma meta, registre a evidência de realização.';
+    return 'Algum campo não atende às regras (datas em ordem, tamanho máximo ou valores permitidos).';
+  }
+  if (code === '23505') return 'Este registro já existe.';
+  if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/Failed to fetch|NetworkError|network|Load failed/i.test(m)) return 'Sem conexão com o servidor. Verifique a internet e tente de novo.';
+  if (/JWT expired|session/i.test(m)) return 'Sua sessão expirou. Entre novamente.';
+  return m || 'Não foi possível concluir a operação.';
+}
+
+/* =====================================================================
+   CAMADA DE DADOS — mesma interface para Supabase e para a demonstração
+   list(t) · insert(t,row) · update(t,id,patch,key) · remove(t,id,key) · rpc(fn,args)
+   ===================================================================== */
+const TABLES = ['configuracoes', 'perfis', 'membros', 'historico_cargos', 'pdi_metas', 'pdi_historico',
+  'carreira_planos', 'carreira_etapas', 'conquistas', 'feedbacks'];
+
+function SupaDB(cfg) {
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+    auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+  const chk = r => { if (r.error) throw r.error; return r.data; };
+  return {
+    demo: false,
+    async session() { return chk(await sb.auth.getSession()).session; },
+    async signIn(email, password) { chk(await sb.auth.signInWithPassword({ email, password })); },
+    async signOut() { await sb.auth.signOut(); },
+    async resetPassword(email) { chk(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] })); },
+    async updatePassword(password) { chk(await sb.auth.updateUser({ password })); },
+    onAuth(cb) { sb.auth.onAuthStateChange((ev, s) => cb(ev, s)); },
+    async me() { const r = chk(await sb.rpc('meu_perfil')); return r && r[0]; },
+    async list(t) {
+      let all = [], from = 0;
+      for (;;) {
+        const r = chk(await sb.from(t).select('*').range(from, from + 999));
+        all = all.concat(r); if (r.length < 1000) break; from += 1000;
+      }
+      return all;
+    },
+    async audit(limit = 300) { return chk(await sb.from('auditoria').select('*').order('quando', { ascending: false }).limit(limit)); },
+    async insert(t, row) { chk(await sb.from(t).insert(row)); },
+    async update(t, id, patch, key = 'id') {
+      const r = chk(await sb.from(t).update(patch).eq(key, id).select(key));
+      if (!r || !r.length) throw new AppError('Registro não encontrado ou sem permissão.', '42501');
+    },
+    async remove(t, id, key = 'id') {
+      const r = chk(await sb.from(t).delete().eq(key, id).select(key));
+      if (!r || !r.length) throw new AppError('Registro não encontrado ou sem permissão.', '42501');
+    },
+    async rpc(fn, args) { return chk(await sb.rpc(fn, args || {})); }
+  };
+}
+
+/* ---------------------------------------------------------------------
+   Banco de DEMONSTRAÇÃO (em memória). Reproduz as regras do schema.sql
+   para que a demonstração mostre o comportamento real de cada perfil.
+   Não oferece segurança: serve apenas para conhecer o aplicativo.
+   --------------------------------------------------------------------- */
+function DemoDB() {
+  const T = demoSeed();
+  let uid = null;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const perfil = () => T.perfis.find(p => p.id === uid);
+  const papel = () => { const p = perfil(); return p && p.ativo && p.papel !== 'pendente' ? p.papel : null; };
+  const dir = () => papel() === 'diretor';
+  const resp = () => ['gerente', 'assessor'].includes(papel());
+  const verM = id => dir() || (resp() && T.membros.some(m => m.id === id && m.padrinho_id === uid));
+  const verA = a => dir() || (resp() && T.membros.some(m => m.id === a.membro_id && m.padrinho_id === uid) && (a.nivel === 3 || (a.nivel === 2 && a.compartilhar_com === uid)));
+  const deny = (msg = 'Acesso negado.') => { throw new AppError(msg, '42501'); };
+  const now = () => new Date().toISOString();
+  const audit = (acao, tabela, registro_id, membro_id, detalhes) =>
+    T.auditoria.unshift({ id: T.auditoria.length + 1, quando: now(), usuario_id: uid, acao, tabela, registro_id, membro_id, detalhes: detalhes || {} });
+  const CHILD = ['historico_cargos', 'pdi_metas', 'carreira_planos', 'carreira_etapas', 'conquistas', 'feedbacks'];
+  const canRead = (t, r) => {
+    if (t === 'perfis') return r.id === uid || !!papel();
+    if (t === 'configuracoes') return !!papel();
+    if (t === 'membros') return verM(r.id);
+    if (CHILD.includes(t) || t === 'pdi_historico') return verM(r.membro_id);
+    return dir();
+  };
+  const changed = (a, b) => Object.keys(b).filter(k => k !== 'atualizado_em' && JSON.stringify(a[k]) !== JSON.stringify(b[k])).sort();
+  function pdiHist(op, oldR, newR) {
+    const r = newR || oldR;
+    T.pdi_historico.push({ id: uuid(), meta_id: r.id, membro_id: r.membro_id, operacao: op, status_anterior: oldR ? oldR.status : null, status_novo: newR ? newR.status : null, campos: oldR && newR ? changed(oldR, newR) : null, meta_texto: r.meta, alterado_por: uid, alterado_em: now() });
+  }
+  function validate(t, r, old) {
+    if (t === 'pdi_metas' && r.status === 'Concluída' && !String(r.evidencias || '').trim()) throw new AppError('violates check constraint "pdi_metas_check1"', '23514');
+    if (t === 'membros') {
+      if (old && r.padrinho_id !== old.padrinho_id && !dir()) throw new AppError('Somente a diretoria altera vínculos de apadrinhamento.');
+      if (r.padrinho_id && (!old || r.padrinho_id !== old.padrinho_id)) {
+        const p = T.perfis.find(x => x.id === r.padrinho_id);
+        if (!p || !p.ativo || !['gerente', 'assessor', 'diretor'].includes(p.papel)) throw new AppError('O responsável escolhido não é um gerente, assessor ou diretor ativo.');
+      }
+      if (!['Desligado', 'Alumni'].includes(r.status) && (!old || ['Desligado', 'Alumni'].includes(old.status))) {
+        const lim = +(T.configuracoes.find(c => c.chave === 'limite_membros') || {}).valor || 25;
+        if (T.membros.filter(m => !['Desligado', 'Alumni'].includes(m.status) && m.id !== r.id).length >= lim) throw new AppError('Limite de ' + lim + ' membros ativos atingido.');
+      }
+    }
+    if (t === 'perfis' && old && old.id === uid && (r.papel !== old.papel || r.ativo !== old.ativo)) throw new AppError('Nenhum usuário pode alterar o próprio nível de permissão.', '42501');
+    if (t === 'atencao') {
+      if (r.nivel !== 2) r.compartilhar_com = null;
+      else { const m = T.membros.find(x => x.id === r.membro_id); if (!m || !m.padrinho_id || r.compartilhar_com !== m.padrinho_id) throw new AppError('No nível 2, o registro só pode ser compartilhado com o responsável atual do membro.'); }
+      if (!r.prazo_revisao && r.status !== 'Encerrado') r.prazo_revisao = addDays(today(), 90);
+    }
+    if (old && 'membro_id' in old && r.membro_id !== old.membro_id) throw new AppError('Não é permitido transferir um registro para outro membro.', '42501');
+  }
+  const canWrite = (t, r, op, old) => {
+    if (t === 'membros') return op === 'insert' || op === 'delete' ? dir() : verM(r.id);
+    if (['atencao', 'atencao_providencias'].includes(t)) return dir();
+    if (t === 'perfis' || t === 'configuracoes') return op === 'update' && dir();
+    if (CHILD.includes(t)) {
+      if (op === 'delete') return dir();
+      if (!verM(r.membro_id)) return false;
+      if (['conquistas', 'feedbacks'].includes(t)) {
+        if (op === 'insert') return r.registrado_por === uid;
+        return old.registrado_por === uid || dir();
+      }
+      return true;
+    }
+    return false;
+  };
+  const memOf = (t, r) => t === 'membros' ? r.id : t === 'atencao_providencias' ? ((T.atencao.find(a => a.id === r.atencao_id) || {}).membro_id) : r.membro_id;
+  const keyOf = t => t === 'configuracoes' ? 'chave' : t === 'carreira_planos' ? 'membro_id' : 'id';
+  return {
+    demo: true,
+    _setUser(id) { uid = id; },
+    async session() { return uid ? { user: { id: uid } } : null; },
+    async signIn() { },
+    async signOut() { uid = null; },
+    async resetPassword() { }, async updatePassword() { }, onAuth() { },
+    async me() { const p = perfil(); return p && clone(p); },
+    async list(t) { return clone((T[t] || []).filter(r => canRead(t, r))); },
+    async audit(limit = 300) { if (!dir()) return []; return clone(T.auditoria.slice(0, limit)); },
+    async insert(t, row) {
+      const r = Object.assign({}, clone(row));
+      if (['conquistas', 'feedbacks'].includes(t) && !r.registrado_por) r.registrado_por = uid;
+      if (!r.id && t !== 'carreira_planos') r.id = uuid();
+      r.criado_em = r.atualizado_em = now();
+      if (!canWrite(t, r, 'insert')) deny('new row violates row-level security policy');
+      validate(t, r, null);
+      T[t].push(r);
+      if (t === 'pdi_metas') pdiHist('Criação', null, r);
+      if (t === 'membros') T.historico_vinculos.push({ id: uuid(), membro_id: r.id, padrinho_anterior: null, padrinho_novo: r.padrinho_id, alterado_por: uid, alterado_em: now() });
+      audit('criação', t, r[keyOf(t)], memOf(t, r), {});
+    },
+    async update(t, id, patch, key = 'id') {
+      const old = (T[t] || []).find(r => r[key] === id);
+      if (!old || !canRead(t, old) || !canWrite(t, old, 'update', old)) deny('Registro não encontrado ou sem permissão.');
+      const r = Object.assign({}, old, clone(patch), { atualizado_em: now() });
+      if (!canWrite(t, r, 'update', old)) deny();
+      validate(t, r, old);
+      const campos = changed(old, r);
+      const before = clone(old);
+      Object.assign(old, r);
+      if (t === 'pdi_metas' && campos.length) pdiHist('Atualização', before, clone(r));
+      if (t === 'membros' && campos.includes('padrinho_id')) T.historico_vinculos.push({ id: uuid(), membro_id: r.id, padrinho_anterior: before.padrinho_id, padrinho_novo: r.padrinho_id, alterado_por: uid, alterado_em: now() });
+      if (campos.length) audit('alteração', t, id, memOf(t, r), { campos });
+    },
+    async remove(t, id, key = 'id') {
+      const i = (T[t] || []).findIndex(r => r[key] === id);
+      const r = T[t][i];
+      if (i < 0 || !canRead(t, r) || !canWrite(t, r, 'delete', r)) deny('Registro não encontrado ou sem permissão.');
+      T[t].splice(i, 1);
+      if (t === 'membros') CHILD.concat(['atencao', 'pdi_historico']).forEach(c => { T[c] = T[c].filter(x => x.membro_id !== id); });
+      if (t === 'atencao') T.atencao_providencias = T.atencao_providencias.filter(p => p.atencao_id !== id);
+      if (t === 'pdi_metas') pdiHist('Exclusão', r, null);
+      audit('exclusão', t, id, memOf(t, r), {});
+    },
+    async rpc(fn, a = {}) {
+      if (fn === 'meu_perfil') return [clone(perfil())];
+      if (!papel()) deny();
+      if (fn === 'atencao_listar') {
+        if (a.p_membro && !verM(a.p_membro)) deny();
+        const rows = T.atencao.filter(x => (!a.p_membro || x.membro_id === a.p_membro) && verA(x)).map(x => Object.assign(clone(x), {
+          membro_nome: (T.membros.find(m => m.id === x.membro_id) || {}).nome,
+          providencias: clone(T.atencao_providencias.filter(p => p.atencao_id === x.id).sort((p, q) => p.data < q.data ? 1 : -1))
+        }));
+        audit('consulta', 'atencao', null, a.p_membro || null, { escopo: a.p_membro ? 'perfil' : 'painel' });
+        return rows;
+      }
+      if (fn === 'atencao_resumo') {
+        const v = T.atencao.filter(verA), t0 = today(), t7 = addDays(t0, 7), open = v.filter(x => x.status !== 'Encerrado');
+        return [{ pendentes: open.length, revisao_vencida: open.filter(x => x.prazo_revisao && x.prazo_revisao < t0).length, conversas_7_dias: open.filter(x => x.proxima_conversa && x.proxima_conversa >= t0 && x.proxima_conversa <= t7).length, descarte_vencido: v.filter(x => x.data_descarte && x.data_descarte < t0).length }];
+      }
+      if (fn === 'registrar_exportacao') {
+        if (a.p_membro && !verM(a.p_membro)) deny();
+        if (/atenc/i.test(a.p_tipo) && !dir()) deny('Exportação do módulo de Atenção é exclusiva da diretoria.');
+        audit('exportação', null, null, a.p_membro || null, { tipo: a.p_tipo, escopo: a.p_escopo, quantidade: a.p_qtd }); return null;
+      }
+      if (fn === 'backup_completo') {
+        if (!dir()) deny();
+        const b = { app: 'alfa-pessoas', versao: 1, gerado_em: now(), inclui_atencao: !!a.p_incluir_atencao };
+        ['configuracoes', 'membros', 'historico_cargos', 'historico_vinculos', 'pdi_metas', 'pdi_historico', 'carreira_planos', 'carreira_etapas', 'conquistas', 'feedbacks'].forEach(t => { b[t] = clone(T[t]); });
+        if (a.p_incluir_atencao) { b.atencao = clone(T.atencao); b.atencao_providencias = clone(T.atencao_providencias); }
+        audit('backup', null, null, null, { inclui_atencao: !!a.p_incluir_atencao }); return b;
+      }
+      if (fn === 'restaurar_backup') {
+        if (!dir()) deny();
+        const p = a.p; if (!p || p.app !== 'alfa-pessoas' || p.versao !== 1) throw new AppError('Arquivo de backup inválido ou de versão incompatível.');
+        const res = {};
+        const ins = (t, rows, ok) => { let n = 0; (rows || []).forEach(r => { const k = keyOf(t); if (!T[t].some(x => x[k] === r[k]) && ok(r)) { T[t].push(clone(r)); n++; } }); res[t] = n; };
+        ins('membros', (p.membros || []).map(m => { const pf = T.perfis.find(x => x.id === m.padrinho_id && x.ativo && x.papel !== 'pendente'); return Object.assign({}, m, { padrinho_id: pf ? m.padrinho_id : null }); }), () => true);
+        const has = r => T.membros.some(m => m.id === r.membro_id);
+        ['historico_cargos', 'historico_vinculos', 'pdi_metas', 'pdi_historico', 'carreira_planos', 'carreira_etapas', 'conquistas', 'feedbacks'].forEach(t => ins(t, p[t], has));
+        if (p.atencao) {
+          ins('atencao', p.atencao.map(x => { const m = T.membros.find(y => y.id === x.membro_id); return x.nivel === 2 && (!m || m.padrinho_id !== x.compartilhar_com) ? Object.assign({}, x, { nivel: 1, compartilhar_com: null }) : x; }), has);
+          ins('atencao_providencias', p.atencao_providencias, r => T.atencao.some(x => x.id === r.atencao_id));
+        }
+        audit('restauração', null, null, null, res); return res;
+      }
+      throw new AppError('Função desconhecida: ' + fn);
+    },
+    /* só na demonstração: criar usuário (no Supabase isto é feito no painel Authentication) */
+    _novoUsuario(nome, email) { const id = uuid(); T.perfis.push({ id, nome, email, papel: 'pendente', ativo: true, criado_em: now() }); audit('criação', 'perfis', id, null, { papel: 'pendente' }); }
+  };
+}
+
+/* =====================================================================
+   Dados FICTÍCIOS da demonstração. Nenhum nome corresponde a pessoas reais.
+   ===================================================================== */
+const DEMO_USERS = {
+  dir: 'd0000000-0000-4000-8000-000000000001',
+  g1: 'd0000000-0000-4000-8000-000000000002',
+  g2: 'd0000000-0000-4000-8000-000000000003',
+  a1: 'd0000000-0000-4000-8000-000000000004',
+  pend: 'd0000000-0000-4000-8000-000000000005'
+};
+
+function demoSeed() {
+  const d = n => addDays(today(), n);
+  const ts = n => new Date(Date.now() + n * 864e5).toISOString();
+  const U = DEMO_USERS;
+  const T = {
+    configuracoes: [{ chave: 'limite_membros', valor: '25' }, { chave: 'nome_espaco', valor: 'Empresa Júnior Alfa' }, { chave: 'revisao_atencao_dias', valor: '90' }],
+    perfis: [
+      { id: U.dir, nome: 'Lívia Rocha', email: 'diretoria.gp@alfa.exemplo', papel: 'diretor', ativo: true },
+      { id: U.g1, nome: 'Caio Mendes', email: 'caio@alfa.exemplo', papel: 'gerente', ativo: true },
+      { id: U.g2, nome: 'Bianca Freitas', email: 'bianca@alfa.exemplo', papel: 'gerente', ativo: true },
+      { id: U.a1, nome: 'Rafael Lima', email: 'rafael@alfa.exemplo', papel: 'assessor', ativo: true },
+      { id: U.pend, nome: 'Novo Usuário', email: 'novo@alfa.exemplo', papel: 'pendente', ativo: true }
+    ],
+    membros: [], historico_cargos: [], historico_vinculos: [], pdi_metas: [], pdi_historico: [],
+    carreira_planos: [], carreira_etapas: [], conquistas: [], feedbacks: [], atencao: [], atencao_providencias: [], auditoria: []
+  };
+  const M = [
+    ['Ana Souza', 'Analista de Projetos', 'Projetos', '5º', U.g1, -620, -540],
+    ['Bruno Alves', 'Assessor Comercial', 'Comercial', '6º', U.g1, -700, -610],
+    ['Carla Nunes', 'Analista de Marketing', 'Marketing', '3º', U.g1, -300, -220],
+    ['Diego Ramos', 'Analista Jurídico', 'Jurídico', '4º', U.g1, -420, -350],
+    ['Elisa Prado', 'Gerente de Projetos', 'Projetos', '8º', U.g2, -900, -820],
+    ['Felipe Costa', 'Analista Jurídico', 'Jurídico', '5º', U.g2, -480, -400],
+    ['Gabriela Sá', 'Analista de Gestão de Pessoas', 'Gestão de Pessoas', '4º', U.g2, -360, -290],
+    ['Henrique Dias', 'Analista Financeiro', 'Financeiro', '6º', U.g2, -560, -470],
+    ['Isabela Melo', 'Analista de Projetos', 'Projetos', '3º', U.a1, -250, -170],
+    ['João Pedro Lins', 'Assessor de Qualidade', 'Qualidade', '7º', U.a1, -760, -680],
+    ['Karina Rocha', 'Analista Comercial', 'Comercial', '2º', U.a1, -150, -70],
+    ['Lucas Teixeira', 'Trainee', 'Projetos', '2º', null, -60, null]
+  ];
+  M.forEach((x, i) => {
+    const id = 'e0000000-0000-4000-8000-0000000000' + pad(i + 10);
+    T.membros.push({ id, nome: x[0], cargo: x[1], area: x[2], semestre: x[3], curso: 'Direito', instituicao: 'Faculdade (exemplo)', data_entrada: d(x[5]), data_efetivacao: x[6] ? d(x[6]) : null, padrinho_id: x[4], status: x[6] ? 'Ativo' : 'Em efetivação', observacoes: i === 0 ? 'Prefere receber feedback por escrito antes da conversa.' : '', criado_em: ts(x[5]) });
+    T.historico_vinculos.push({ id: uuid(), membro_id: id, padrinho_anterior: null, padrinho_novo: x[4], alterado_por: U.dir, alterado_em: ts(x[5]) });
+    T.historico_cargos.push({ id: uuid(), membro_id: id, tipo: 'Entrada', cargo: 'Trainee', responsabilidades: 'Processo de trainee e integração.', data_inicio: d(x[5]), data_fim: x[6] ? d(x[6]) : null });
+    if (x[6]) T.historico_cargos.push({ id: uuid(), membro_id: id, tipo: 'Efetivação', cargo: x[1].startsWith('Gerente') ? 'Analista de Projetos' : x[1], responsabilidades: 'Efetivação como membro.', data_inicio: d(x[6]), data_fim: x[1].startsWith('Gerente') ? d(-200) : null });
+  });
+  const mid = n => T.membros.find(m => m.nome.startsWith(n)).id;
+  T.historico_cargos.push({ id: uuid(), membro_id: mid('Elisa'), tipo: 'Promoção', cargo: 'Gerente de Projetos', responsabilidades: 'Coordena dois projetos e três analistas.', data_inicio: d(-200), data_fim: null });
+
+  // PDI: [membro, objetivo, competência, meta, status, inicio, prazo, evidência, concluída há N dias]
+  const P = [
+    ['Ana', 'Assumir coordenação de projeto', 'Gestão de projetos', 'Concluir trilha de gestão de projetos', 'Concluída', -200, -120, 'Certificado da trilha anexado à pasta do membro', -130],
+    ['Ana', 'Assumir coordenação de projeto', 'Liderança', 'Conduzir a reunião de kickoff de um projeto', 'Concluída', -150, -60, 'Ata da reunião de kickoff', -75],
+    ['Ana', 'Assumir coordenação de projeto', 'Comunicação', 'Apresentar resultados ao cliente', 'Em andamento', -60, 25, '', null],
+    ['Bruno', 'Fortalecer prospecção', 'Prospecção', 'Realizar 20 contatos de prospecção por mês', 'Atrasada', -120, -10, '', null],
+    ['Bruno', 'Fortalecer prospecção', 'Negociação', 'Participar de oficina de negociação', 'Concluída', -180, -100, 'Lista de presença da oficina', -105],
+    ['Carla', 'Planejar conteúdo', 'Planejamento', 'Montar calendário editorial trimestral', 'Não iniciada', -10, 45, '', null],
+    ['Diego', 'Qualidade técnica', 'Redação jurídica', 'Revisar dois pareceres com o orientador', 'Concluída', -160, -90, 'Pareceres revisados e comentários do orientador', -95],
+    ['Diego', 'Qualidade técnica', 'Pesquisa', 'Montar banco de jurisprudência da área', 'Em andamento', -40, -3, '', null],
+    ['Elisa', 'Desenvolver equipe', 'Feedback', 'Realizar 1:1 mensal com os analistas', 'Concluída', -240, -30, 'Registros das conversas no Alfa Pessoas', -35],
+    ['Elisa', 'Desenvolver equipe', 'Delegação', 'Delegar a gestão de um cronograma', 'Concluída', -200, -150, 'Cronograma conduzido pelo analista', -160],
+    ['Felipe', 'Autonomia em contratos', 'Contratos', 'Elaborar três minutas sem revisão estrutural', 'Em andamento', -90, 30, '', null],
+    ['Felipe', 'Autonomia em contratos', 'Organização', 'Usar quadro de tarefas semanal', 'Suspensa', -90, 10, '', null],
+    ['Gabriela', 'Processos de GP', 'Análise de dados', 'Organizar indicadores de clima', 'Concluída', -150, -40, 'Painel entregue à diretoria', -45],
+    ['Henrique', 'Controle financeiro', 'Planilhas', 'Automatizar o fluxo de caixa', 'Concluída', -260, -200, 'Planilha automatizada em uso', -210],
+    ['Henrique', 'Controle financeiro', 'Comunicação', 'Apresentar relatório mensal em reunião geral', 'Em andamento', -30, 20, '', null],
+    ['Isabela', 'Integração à área', 'Gestão de projetos', 'Acompanhar um projeto do início ao fim', 'Em andamento', -100, 60, '', null],
+    ['João', 'Qualidade de entregas', 'Processos', 'Mapear o processo de revisão de entregas', 'Concluída', -300, -250, 'Fluxograma aprovado pela diretoria', -255],
+    ['João', 'Qualidade de entregas', 'Liderança', 'Treinar dois trainees no checklist de qualidade', 'Concluída', -120, -20, 'Lista de presença e checklist aplicado', -25],
+    ['Karina', 'Primeiros passos comerciais', 'Atendimento', 'Participar de cinco reuniões com clientes', 'Em andamento', -50, 40, '', null]
+  ];
+  P.forEach(p => {
+    const id = uuid(), membro_id = mid(p[0]);
+    T.pdi_metas.push({ id, membro_id, objetivo: p[1], competencia: p[2], meta: p[3], acoes: 'Definidas na conversa de PDI.', indicador: 'Evidência registrada e validada na conversa de acompanhamento', prazo: d(p[6]), responsavel: '', data_inicio: d(p[5]), status: p[4], comentarios: '', evidencias: p[7], criado_em: ts(p[5]), atualizado_em: ts(p[8] != null ? p[8] : p[5] + 5) });
+    T.pdi_historico.push({ id: uuid(), meta_id: id, membro_id, operacao: 'Criação', status_anterior: null, status_novo: 'Não iniciada', meta_texto: p[3], alterado_por: U.dir, alterado_em: ts(p[5]) });
+    if (p[4] !== 'Não iniciada') T.pdi_historico.push({ id: uuid(), meta_id: id, membro_id, operacao: 'Atualização', status_anterior: 'Não iniciada', status_novo: p[4] === 'Concluída' ? 'Em andamento' : p[4], campos: ['status'], meta_texto: p[3], alterado_por: U.dir, alterado_em: ts(p[5] + 3) });
+    if (p[4] === 'Concluída') T.pdi_historico.push({ id: uuid(), meta_id: id, membro_id, operacao: 'Atualização', status_anterior: 'Em andamento', status_novo: 'Concluída', campos: ['evidencias', 'status'], meta_texto: p[3], alterado_por: U.dir, alterado_em: ts(p[8]) });
+  });
+
+  const C = [
+    ['Ana', -70, 'Conduziu a primeira entrega de projeto sem apoio', 'Projeto Contratos PME', 'Coordenação da entrega', 'Cliente aprovou a entrega no prazo', 'Liderança, organização', 'Elogio do cliente'],
+    ['Ana', -160, 'Facilitou o treinamento de integração dos trainees', 'Integração 2026.1', 'Facilitação', '12 trainees capacitados', 'Comunicação', ''],
+    ['Bruno', -95, 'Fechou o primeiro contrato do semestre', 'Prospecção ativa', 'Negociação', 'Contrato assinado', 'Negociação', 'Destaque na reunião geral'],
+    ['Diego', -40, 'Parecer citado como referência pela diretoria jurídica', 'Consultoria trabalhista', 'Pesquisa e redação', 'Modelo adotado pela área', 'Redação jurídica', ''],
+    ['Elisa', -200, 'Promovida a Gerente de Projetos', '', 'Coordenação de equipe', '', 'Liderança', 'Promoção'],
+    ['Elisa', -20, 'Entregou dois projetos simultâneos no prazo', 'Carteira de projetos', 'Gestão de prazos', 'NPS 9,5 dos clientes', 'Gestão de projetos', ''],
+    ['Gabriela', -45, 'Criou o painel de indicadores de clima', 'Pesquisa de clima', 'Análise de dados', 'Painel em uso pela DGP', 'Análise de dados', ''],
+    ['Henrique', -210, 'Automatizou o fluxo de caixa', 'Financeiro interno', 'Planilhas', 'Fechamento mensal 3 dias mais rápido', 'Organização', ''],
+    ['João', -250, 'Mapeou o processo de revisão de entregas', 'Qualidade', 'Mapeamento', 'Checklist único para a empresa', 'Processos', ''],
+    ['João', -15, 'Formou dois trainees no checklist de qualidade', 'Qualidade', 'Treinamento', 'Trainees aplicando o checklist', 'Liderança', ''],
+    ['Isabela', -30, 'Primeira participação em reunião com cliente', 'Projeto Startup X', 'Apoio na ata', '', 'Comunicação', ''],
+    ['Karina', -10, 'Concluiu o processo de efetivação', '', '', '', 'Adaptação', '']
+  ];
+  C.forEach(c => T.conquistas.push({ id: uuid(), membro_id: mid(c[0]), data: d(c[1]), descricao: c[2], projeto: c[3], responsabilidades: c[4], resultados: c[5], competencias: c[6], reconhecimentos: c[7], evidencias: '', registrado_por: U.dir, criado_em: ts(c[1]) }));
+
+  const F = [
+    ['Ana', -50, 'Trimestral', 'Conversa trimestral de PDI.', 'Organização e iniciativa na condução das entregas.', 'Delegar mais tarefas operacionais.', 'Ana apresenta um plano de delegação.', 10, 'Em acompanhamento', U.g1],
+    ['Bruno', -20, 'Mensal', 'Acompanhamento da meta de prospecção.', 'Boa abordagem nos primeiros contatos.', 'Registrar as reuniões no funil.', 'Atualizar o funil toda sexta-feira.', -2, 'Aberto', U.g1],
+    ['Carla', -12, 'Mensal', 'Primeira conversa de PDI após efetivação.', 'Criatividade nas peças.', 'Planejamento com antecedência.', 'Montar calendário editorial.', 30, 'Aberto', U.g1],
+    ['Diego', -35, 'Devolutiva de projeto', 'Devolutiva do projeto de consultoria trabalhista.', 'Pesquisa sólida.', 'Prazos internos de revisão.', 'Combinar datas de revisão com o orientador.', null, 'Concluído', U.g1],
+    ['Elisa', -25, 'Semestral', 'Revisão semestral do plano de carreira.', 'Liderança reconhecida pela equipe.', 'Preparar sucessão na gerência.', 'Indicar um analista para acompanhar a gestão.', 40, 'Em acompanhamento', U.g2],
+    ['Felipe', -60, 'Trimestral', 'Revisão das metas de contratos.', 'Domínio técnico crescente.', 'Organização da semana.', 'Retomar o quadro de tarefas após o período de provas.', 15, 'Em acompanhamento', U.g2],
+    ['Henrique', -8, 'Mensal', 'Acompanhamento mensal.', 'Automação muito útil para a diretoria.', 'Falar mais em reuniões gerais.', 'Apresentar o relatório de dezembro.', 20, 'Aberto', U.g2],
+    ['Isabela', -18, 'Mensal', 'Acompanhamento de integração na área.', 'Curiosidade e disponibilidade.', 'Fazer perguntas mais cedo.', 'Reunião semanal curta com a gerente do projeto.', 12, 'Aberto', U.a1],
+    ['João', -90, 'Trimestral', 'Revisão do PDI.', 'Referência em qualidade.', 'Documentar o conhecimento para a sucessão.', '', null, 'Concluído', U.a1]
+  ];
+  F.forEach(f => T.feedbacks.push({ id: uuid(), membro_id: mid(f[0]), data: d(f[1]), tipo: f[2], descricao: f[3], pontos_positivos: f[4], oportunidades: f[5], acoes_acordadas: f[6], prazo_retorno: f[7] != null ? d(f[7]) : null, status: f[8], evolucao: f[8] === 'Concluído' ? 'Ações cumpridas no prazo combinado.' : '', registrado_por: f[9], criado_em: ts(f[1]) }));
+
+  const CP = {
+    Ana: ['Gerente de Projetos', 'Gestão de prazos, liderança de equipe, comunicação com clientes', 'Coordenar ao menos um projeto completo; concluir trilha de gestão', '12 meses', [['Analista de Projetos', true, -540], ['Coordenar um projeto', false, null, 30], ['Gerente de Projetos', false, null, 200]]],
+    Elisa: ['Diretora de Projetos', 'Visão estratégica, gestão de pessoas, planejamento', 'Experiência como gerente por um semestre; indicação da diretoria', 'Próximo processo seletivo de diretoria', [['Analista de Projetos', true, -820], ['Gerente de Projetos', true, -200], ['Diretora de Projetos', false, null, 120]]],
+    Bruno: ['Gerente Comercial', 'Negociação, gestão de funil, liderança', 'Bater a meta de prospecção por dois meses seguidos', '6 a 12 meses', [['Assessor Comercial', true, -610], ['Responsável pelo funil', false, null, 60], ['Gerente Comercial', false, null, 240]]],
+    João: ['Diretor de Qualidade', 'Processos, auditoria interna, liderança', 'Formar sucessor na assessoria', 'Fim do semestre', [['Assessor de Qualidade', true, -680], ['Multiplicador do checklist', true, -20], ['Diretor de Qualidade', false, null, 90]]]
+  };
+  Object.keys(CP).forEach(n => {
+    const c = CP[n], membro_id = mid(n);
+    T.carreira_planos.push({ membro_id, cargos_pretendidos: c[0], competencias_necessarias: c[1], requisitos: c[2], experiencias: 'Participação em projetos da área e na integração de trainees.', capacitacoes: 'Trilhas internas da Alfa.', metas_profissionais: 'Consolidar a atuação na área e preparar a próxima etapa.', prazo_estimado: c[3], atualizado_em: ts(-40) });
+    c[4].forEach((e, i) => T.carreira_etapas.push({ id: uuid(), membro_id, ordem: i + 1, titulo: e[0], descricao: '', prazo_estimado: e[3] != null ? d(e[3]) : null, alcancada: e[1], data_alcance: e[2] != null ? d(e[2]) : null }));
+  });
+
+  const A = [
+    ['Ana', 'Necessidade de apoio', 'Ajuste de carga no período de provas', 'Membro pediu redução temporária de demandas durante as provas.', 'Garantir a continuidade do PDI sem sobrecarga.', 'Redistribuir uma entrega do projeto até o fim das provas.', 'Caio Mendes', 12, 5, 3, null, 'Em andamento'],
+    ['Ana', 'Ponto de atenção', 'Acompanhamento reservado com a diretoria', 'Tratado diretamente com a diretoria de GP, conforme combinado com o membro.', 'Oferecer suporte individual.', 'Conversa de acompanhamento.', 'Diretoria de GP', 20, 9, 1, null, 'Acompanhamento necessário'],
+    ['Elisa', 'Adaptação', 'Ajuste de horário das reuniões semanais', 'Combinado mover as reuniões para o período da tarde.', 'Favorecer a participação nas reuniões.', 'Atualizar agenda da área.', 'Bianca Freitas', 30, 25, 2, null, 'Em andamento'],
+    ['Isabela', 'Acompanhamento pendente', 'Retomar conversa sobre distribuição de demandas', 'Ficou combinado retomar após a primeira entrega.', 'Verificar se a carga está adequada.', '', 'Rafael Lima', -5, -2, 3, null, 'Acompanhamento necessário'],
+    ['Felipe', 'Plano de acompanhamento', 'Retorno após período de licença', 'Retorno gradual já concluído.', 'Apoiar o retorno às atividades.', 'Reintegração ao projeto em duas semanas.', 'Bianca Freitas', null, null, 1, -10, 'Encerrado']
+  ];
+  A.forEach((a, i) => {
+    const m = T.membros.find(x => x.nome.startsWith(a[0])), id = uuid();
+    T.atencao.push({ id, membro_id: m.id, categoria: a[1], titulo: a[2], descricao: a[3], finalidade: a[4], plano_acao: a[5], responsavel_acao: a[6], prazo: a[7] != null ? d(a[7]) : null, proxima_conversa: a[8] != null ? d(a[8]) : null, prazo_revisao: a[8] != null ? d(a[8] + (i === 3 ? -6 : 40)) : null, data_descarte: a[10] != null ? d(a[10]) : null, status: a[11], nivel: a[9], compartilhar_com: a[9] === 2 ? m.padrinho_id : null, criado_por: U.dir, criado_em: ts(-30 - i * 7), atualizado_em: ts(-5 - i) });
+    if (i === 0) T.atencao_providencias.push({ id: uuid(), atencao_id: id, data: d(-6), medida: 'Entrega do relatório transferida para outro analista.', resultado: 'Membro manteve as metas do PDI.', registrado_por: U.dir });
+    if (i === 4) T.atencao_providencias.push({ id: uuid(), atencao_id: id, data: d(-40), medida: 'Plano de retorno gradual combinado.', resultado: 'Retorno concluído.', registrado_por: U.dir });
+  });
+
+  [['consulta', 'atencao', -1, U.g1], ['exportação', null, -3, U.dir], ['alteração', 'pdi_metas', -4, U.g2], ['criação', 'feedbacks', -8, U.g2], ['backup', null, -14, U.dir]].forEach((a, i) =>
+    T.auditoria.push({ id: 100 - i, quando: ts(a[2]), usuario_id: a[3], acao: a[0], tabela: a[1], registro_id: null, membro_id: null, detalhes: a[0] === 'exportação' ? { tipo: 'membros', escopo: 'todos', quantidade: 12 } : a[0] === 'backup' ? { inclui_atencao: false } : {} }));
+  return T;
+}
+
+/* =====================================================================
+   ALFA PESSOAS — estado, autenticação, navegação e formulários
+   ===================================================================== */
+const CFG = window.ALFA_CONFIG || {};
+const DEMO = !(CFG.supabaseUrl && CFG.supabaseAnonKey);
+let DB = null;
+const S = { me: null, data: null, route: { page: 'inicio', id: null, tab: null }, at: null, atMember: null, filt: {}, q: '' };
+
+/* ---------- papéis ---------- */
+const ROLE = { diretor: 'Diretor(a) de Gestão de Pessoas', gerente: 'Gerente', assessor: 'Assessor(a)', pendente: 'Aguardando liberação' };
+const isDir = () => S.me && S.me.papel === 'diretor';
+const isResp = () => S.me && ['gerente', 'assessor'].includes(S.me.papel);
+
+/* ---------- carregamento ---------- */
+async function loadAll(only) {
+  const want = only || TABLES;
+  const res = await Promise.all(want.map(t => DB.list(t)));
+  const d = S.data || {};
+  want.forEach((t, i) => { d[t] = res[i]; });
+  if (!only || only.includes('auditoria')) d.auditoria = isDir() ? await DB.audit(300) : [];
+  if (!only || only.includes('historico_vinculos')) d.historico_vinculos = isDir() ? await DB.list('historico_vinculos') : [];
+  try { d.resumo = (await DB.rpc('atencao_resumo'))[0] || {}; } catch (e) { d.resumo = {}; }
+  d.membros.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  S.data = d;
+}
+const cfg = k => ((S.data.configuracoes || []).find(c => c.chave === k) || {}).valor;
+const membro = id => S.data.membros.find(m => m.id === id);
+const perfil = id => (S.data.perfis || []).find(p => p.id === id);
+const pnome = id => { const p = perfil(id); return p ? p.nome : (id ? 'Usuário removido' : '—'); };
+const of = (t, mid) => (S.data[t] || []).filter(r => r.membro_id === mid);
+const ativos = () => S.data.membros.filter(m => !['Desligado', 'Alumni'].includes(m.status));
+const responsaveis = () => (S.data.perfis || []).filter(p => p.ativo && ['gerente', 'assessor', 'diretor'].includes(p.papel));
+
+/* ---------- regras de cálculo (somente registros existentes) ---------- */
+const metasValidas = mid => of('pdi_metas', mid).filter(g => g.status !== 'Suspensa');
+const pct = mid => { const v = metasValidas(mid); return v.length ? Math.round(v.filter(g => g.status === 'Concluída').length / v.length * 100) : null; };
+const vencida = g => g.prazo && g.prazo < today() && !['Concluída', 'Suspensa'].includes(g.status);
+const atrasada = g => g.status === 'Atrasada' || vencida(g);
+const pctLbl = p => p == null ? 'sem metas' : p + '%';
+
+/* ---------- etiquetas ---------- */
+const STATUS_META = { 'Não iniciada': 'p-grey', 'Em andamento': 'p-info', 'Concluída': 'p-ok', 'Atrasada': 'p-red', 'Suspensa': 'p-warn' };
+const STATUS_MEMBRO = { 'Ativo': 'p-ok', 'Em efetivação': 'p-info', 'Licenciado': 'p-warn', 'Desligado': 'p-grey', 'Alumni': 'p-pur' };
+const STATUS_FB = { 'Aberto': 'p-warn', 'Em acompanhamento': 'p-info', 'Concluído': 'p-ok' };
+const STATUS_AT = { 'Acompanhamento necessário': 'p-red', 'Em andamento': 'p-info', 'Encerrado': 'p-grey' };
+const pill = (txt, map) => '<span class="pill ' + ((map && map[txt]) || '') + '">' + esc(txt) + '</span>';
+const LVL = { 1: ['Nível 1 · Restrito à diretoria', 'lvl1'], 2: ['Nível 2 · Compartilhado com o responsável', 'lvl2'], 3: ['Nível 3 · Acompanhamento geral', 'lvl3'] };
+const lvl = n => '<span class="lvl ' + LVL[n][1] + '">' + ic('lock', 'style="width:13px;height:13px"') + esc(LVL[n][0]) + '</span>';
+
+/* ---------- toast e modal ---------- */
+function toast(t, err) {
+  const e = $('#toast'); e.textContent = t; e.className = err ? 'err' : ''; clearTimeout(toast.t);
+  toast.t = setTimeout(() => e.classList.add('hide'), err ? 6000 : 3200);
+}
+function modal(html) {
+  const m = $('#modal'); m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + '</div>'; m.classList.remove('hide');
+  const f = m.querySelector('input:not([type=hidden]),textarea,select'); if (f) f.focus();
+}
+function closeModal() { $('#modal').classList.add('hide'); $('#modal').innerHTML = ''; }
+function confirmBox(title, msg, label, onYes, danger = true) {
+  modal('<h2>' + esc(title) + '</h2><p class="lead">' + msg + '</p><div class="foot"><button class="btn" data-act="close">Cancelar</button><button class="btn ' + (danger ? 'red' : 'pri') + '" id="cy">' + esc(label) + '</button></div>');
+  $('#cy').onclick = async () => { $('#cy').disabled = true; try { await onYes(); closeModal(); } catch (e) { $('#cy').disabled = false; toast(friendly(e), true); } };
+}
+/* Executa uma escrita, recarrega o que mudou e redesenha. */
+async function act(fn, msg, reload) {
+  try { await fn(); await loadAll(reload); render(); if (msg) toast(msg); return true; }
+  catch (e) { toast(friendly(e), true); return false; }
+}
+
+/* ---------- formulário genérico com validação ----------
+   campo: {k, l, t:'text|date|ta|sel|num|check|sec', o:[...], req, max, full, help, min, dis} */
+function formModal(title, lead, fields, vals, onSave, opts = {}) {
+  const f = fields.map(x => {
+    if (x.t === 'sec') return '<div class="formsec">' + esc(x.l) + '</div>';
+    const v = vals[x.k] == null ? '' : vals[x.k], id = 'f_' + x.k, dis = x.dis ? ' disabled' : '';
+    let inp;
+    if (x.t === 'ta') inp = '<textarea id="' + id + '" maxlength="' + (x.max || 2000) + '"' + dis + '>' + esc(v) + '</textarea>';
+    else if (x.t === 'sel') inp = '<select id="' + id + '"' + dis + '>' + x.o.map(o => { const ov = Array.isArray(o) ? o[0] : o, ol = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(ov) + '"' + (String(v) === String(ov) ? ' selected' : '') + '>' + esc(ol) + '</option>'; }).join('') + '</select>';
+    else if (x.t === 'check') inp = '<label class="row nowrap" style="font-weight:400"><input type="checkbox" id="' + id + '"' + (v ? ' checked' : '') + dis + ' style="width:18px;height:18px;accent-color:var(--red)"> ' + esc(x.cl || 'Sim') + '</label>';
+    else inp = '<input id="' + id + '" type="' + (x.t === 'num' ? 'number' : x.t || 'text') + '" value="' + esc(v) + '" maxlength="' + (x.max || 200) + '"' + (x.min != null ? ' min="' + x.min + '"' : '') + dis + '>';
+    return '<div class="field' + (x.full || x.t === 'ta' ? ' full' : '') + '" data-f="' + x.k + '"><label for="' + id + '">' + esc(x.l) + (x.req ? ' <span class="req">*</span>' : '') + '</label>' + inp + (x.help ? '<span class="help">' + x.help + '</span>' : '') + '<span class="msg"></span></div>';
+  }).join('');
+  modal('<h2>' + esc(title) + '</h2>' + (lead ? '<p class="lead">' + lead + '</p>' : '<div style="height:10px"></div>') + '<form id="mf" class="form" novalidate>' + f +
+    '<div class="foot full" style="grid-column:1/-1"><button type="button" class="btn" data-act="close">Cancelar</button><button type="submit" class="btn red">' + esc(opts.save || 'Salvar') + '</button></div></form>');
+  $('#mf').onsubmit = async e => {
+    e.preventDefault();
+    const o = {}; let bad = false;
+    $$('#mf .field').forEach(el => el.classList.remove('err'));
+    fields.filter(x => x.t !== 'sec').forEach(x => {
+      const el = $('#f_' + x.k); let v = x.t === 'check' ? el.checked : el.value.trim();
+      if (x.t === 'num') v = v === '' ? null : Number(v);
+      if ((x.t === 'date' || x.t === 'sel') && v === '') v = null;
+      if (x.t !== 'check' && x.t !== 'num' && x.t !== 'date' && x.t !== 'sel' && v === '') v = null;
+      o[x.k] = v;
+      let msg = '';
+      if (x.req && (v == null || v === '')) msg = 'Campo obrigatório.';
+      else if (x.minlen && v && v.length < x.minlen) msg = 'Use pelo menos ' + x.minlen + ' caracteres.';
+      if (msg) { bad = true; const fe = $('#mf [data-f="' + x.k + '"]'); fe.classList.add('err'); fe.querySelector('.msg').textContent = msg; }
+    });
+    const extra = opts.validate ? opts.validate(o) : null;
+    if (extra) { bad = true; Object.keys(extra).forEach(k => { const fe = $('#mf [data-f="' + k + '"]'); if (fe) { fe.classList.add('err'); fe.querySelector('.msg').textContent = extra[k]; } }); }
+    if (bad) { const first = $('#mf .err input,#mf .err select,#mf .err textarea'); if (first) first.focus(); return; }
+    const btn = $('#mf button[type=submit]'); btn.disabled = true; btn.textContent = 'Salvando…';
+    fields.filter(x => x.dis).forEach(x => delete o[x.k]);
+    const ok = await onSave(o);
+    if (ok !== false) closeModal(); else { btn.disabled = false; btn.textContent = opts.save || 'Salvar'; }
+  };
+}
+const dateOrder = (a, b, ka, kb, msg) => (a && b && b < a) ? { [kb]: msg || 'A data final deve ser posterior à inicial.' } : null;
+
+/* ---------- arquivos (preservado do protótipo, com suporte ao app Claude) ---------- */
+async function saveFile(name, data, mime) {
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      const d = await window.claude.use('downloads');
+      if (d) { await d.save({ filename: name, data }); toast('Arquivo pronto: ' + name); return; }
+    }
+  } catch (e) { }
+  try {
+    const blob = new Blob([data], { type: mime || 'application/octet-stream' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500); toast('Download iniciado: ' + name);
+  } catch (e) { toast('Não foi possível baixar o arquivo neste navegador.', true); }
+}
+const csvQ = x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"';
+const toCSV = (cols, rows) => '﻿' + [cols.map(c => csvQ(c[0])).join(';')].concat(rows.map(r => cols.map(c => csvQ(typeof c[1] === 'function' ? c[1](r) : r[c[1]])).join(';'))).join('\r\n');
+
+/* ---------- navegação ---------- */
+const NAV = [
+  ['inicio', 'Painel inicial', 'home'],
+  ['membros', 'Membros', 'users'],
+  ['pdi', 'PDI', 'target'],
+  ['carreira', 'Plano de carreira', 'path'],
+  ['feedbacks', 'Feedbacks e observações', 'chat'],
+  ['conquistas', 'Conquistas e histórico', 'trophy'],
+  ['atencao', 'Atenção e acompanhamento', 'shield'],
+  ['indicadores', 'Indicadores e relatórios', 'chart'],
+  ['acessos', 'Gestão de acessos', 'key', 'dir'],
+  ['backup', 'Backup e exportação', 'download']
+];
+function go(h) { if (location.hash !== h) location.hash = h; else route(); }
+function parseRoute() {
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  return { page: p[0] || 'inicio', id: p[1] || null, tab: p[2] || null };
+}
+function route() {
+  if (!S.me || !S.data) return;
+  const prev = S.route.page;
+  S.route = parseRoute();
+  if (S.route.page !== prev) S.at = null;
+  const item = NAV.find(n => n[0] === S.route.page) || (S.route.page === 'relatorio' ? ['relatorio'] : null);
+  if (!item || (item[3] === 'dir' && !isDir())) { S.route = { page: 'inicio' }; history.replaceState(null, '', '#/inicio'); }
+  render(); window.scrollTo(0, 0);
+}
+function paintNav() {
+  const n = (S.data.resumo || {}).pendentes || 0;
+  $('#nav').innerHTML = NAV.filter(x => !x[3] || isDir()).map(x =>
+    '<button data-go="#/' + x[0] + '"' + (S.route.page === x[0] ? ' aria-current="page"' : '') + '>' + ic(x[2]) + '<span>' + x[1] + '</span>' +
+    (x[0] === 'atencao' && n ? '<span class="cnt" aria-label="' + n + ' em aberto">' + n + '</span>' : '') + '</button>').join('');
+}
+function head(title, sub, actions) {
+  $('#pageTitle').textContent = title; $('#pageSub').textContent = sub || ''; $('#pageActions').innerHTML = actions || '';
+}
+function render() {
+  paintNav();
+  $('#spaceName').textContent = cfg('nome_espaco') || 'Empresa Júnior Alfa';
+  const v = $('#view');
+  const pages = { inicio: vInicio, membros: vMembros, pdi: vPDI, carreira: vCarreira, feedbacks: vFeedbacks, conquistas: vConquistas, atencao: vAtencao, indicadores: vIndicadores, acessos: vAcessos, backup: vBackup, relatorio: vRelatorio };
+  (pages[S.route.page] || vInicio)(v);
+  $('#side').classList.remove('open');
+}
+
+/* ---------- login e sessão ---------- */
+function showLogin(mode) {
+  $('#app').classList.add('hide'); $('#login').classList.remove('hide');
+  const box = $('#lgBox');
+  if (DEMO) {
+    const P = [[DEMO_USERS.dir, 'Lívia Rocha', 'Diretora de Gestão de Pessoas — vê e administra tudo'],
+      [DEMO_USERS.g1, 'Caio Mendes', 'Gerente — 4 afilhados'],
+      [DEMO_USERS.g2, 'Bianca Freitas', 'Gerente — 4 afilhados'],
+      [DEMO_USERS.a1, 'Rafael Lima', 'Assessor — 3 afilhados'],
+      [DEMO_USERS.pend, 'Novo Usuário', 'Conta criada, aguardando liberação']];
+    box.innerHTML = '<h1>Conheça o Alfa Pessoas</h1><p class="sub">Modo demonstração com dados fictícios. Entre como cada perfil e veja o que muda.</p>' +
+      P.map(p => '<button class="persona" data-persona="' + p[0] + '">' + avatar(p[1]) + '<span><b>' + esc(p[1]) + '</b><small>' + esc(p[2]) + '</small></span></button>').join('') +
+      '<div class="note warn small"><b>Demonstração sem segurança.</b> Os dados ficam só na memória desta aba. Para usar com dados reais, configure o Supabase (veja o README).</div>';
+    return;
+  }
+  if (mode === 'recover') {
+    box.innerHTML = '<h1>Definir nova senha</h1><p class="sub">Escolha uma senha com pelo menos 10 caracteres.</p><form id="pwForm" class="stack"><div class="field"><label for="np">Nova senha</label><input id="np" type="password" minlength="10" required autocomplete="new-password"></div><div class="field"><label for="np2">Repita a senha</label><input id="np2" type="password" minlength="10" required autocomplete="new-password"></div><button class="btn red" type="submit">Salvar senha</button></form>';
+    $('#pwForm').onsubmit = async e => {
+      e.preventDefault(); const a = $('#np').value, b = $('#np2').value;
+      if (a.length < 10) return toast('A senha precisa ter pelo menos 10 caracteres.', true);
+      if (a !== b) return toast('As senhas não conferem.', true);
+      try { await DB.updatePassword(a); toast('Senha alterada.'); history.replaceState(null, '', location.pathname); start(); } catch (x) { toast(friendly(x), true); }
+    };
+    return;
+  }
+  box.innerHTML = '<h1>Entrar</h1><p class="sub">Use o e-mail e a senha criados pela Diretoria de Gestão de Pessoas.</p>' +
+    '<form id="lgForm" class="stack"><div class="field"><label for="lgE">E-mail</label><input id="lgE" type="email" required autocomplete="username"></div>' +
+    '<div class="field"><label for="lgP">Senha</label><input id="lgP" type="password" required autocomplete="current-password"></div>' +
+    '<button class="btn red" type="submit" style="justify-content:center;min-height:44px">Entrar</button>' +
+    '<button class="btn ghost" type="button" id="lgForgot" style="justify-content:center">Esqueci minha senha</button></form>' +
+    '<p class="small muted">Acesso restrito à Diretoria de Gestão de Pessoas e aos responsáveis por apadrinhamento. A sessão termina ao fechar a aba ou após 30 minutos sem uso.</p>';
+  $('#lgForm').onsubmit = async e => {
+    e.preventDefault(); const b = $('#lgForm button[type=submit]'); b.disabled = true; b.textContent = 'Entrando…';
+    try { await DB.signIn($('#lgE').value.trim(), $('#lgP').value); await start(); }
+    catch (x) { toast(friendly(x), true); b.disabled = false; b.textContent = 'Entrar'; }
+  };
+  $('#lgForgot').onclick = async () => {
+    const em = $('#lgE').value.trim(); if (!em) return toast('Digite seu e-mail no campo acima.', true);
+    try { await DB.resetPassword(em); toast('Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha.'); } catch (x) { toast(friendly(x), true); }
+  };
+}
+function showPending() {
+  $('#app').classList.add('hide'); $('#login').classList.remove('hide');
+  $('#lgBox').innerHTML = '<h1>Acesso aguardando liberação</h1><p class="sub">Sua conta (' + esc(S.me.email || '') + ') existe, mas ' + (S.me.ativo ? 'ainda não recebeu um perfil de acesso' : 'está desativada') + '. Fale com a Diretoria de Gestão de Pessoas.</p><button class="btn" id="pendOut">' + ic('logout') + 'Sair</button>';
+  $('#pendOut').onclick = logout;
+}
+async function start() {
+  try {
+    const s = await DB.session();
+    if (!s) return showLogin();
+    S.me = await DB.me();
+    if (!S.me || !S.me.ativo || S.me.papel === 'pendente') return showPending();
+    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+    $('#view').innerHTML = '<div class="loading">Carregando…</div>';
+    $('#meBox').innerHTML = avatar(S.me.nome) + '<div class="nm"><b>' + esc(S.me.nome) + '</b><small>' + esc(ROLE[S.me.papel]) + '</small></div><button class="iconbtn" id="logout" title="Sair" aria-label="Sair">' + ic('logout') + '</button>';
+    $('#logout').onclick = logout;
+    await loadAll();
+    route();
+  } catch (e) { toast(friendly(e), true); showLogin(); }
+}
+async function logout() { try { await DB.signOut(); } catch (e) { } S.me = null; S.data = null; S.at = null; history.replaceState(null, '', location.pathname + location.search); showLogin(); }
+
+/* sessão expira após 30 minutos sem uso */
+let idleT;
+function idle() { clearTimeout(idleT); idleT = setTimeout(() => { if (S.me) { toast('Sessão encerrada por inatividade.'); logout(); } }, 30 * 60 * 1000); }
+['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, idle, { passive: true }));
+
+/* ---------- eventos globais ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act],[data-persona]');
+  if (!t || t.disabled) return;
+  if (t.dataset.persona) { DB._setUser(t.dataset.persona); start(); return; }
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); return; }
+  const fn = ACTIONS[t.dataset.act];
+  if (fn) { e.preventDefault(); fn(t.dataset, t); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').classList.contains('hide')) closeModal(); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('#menuBtn').onclick = () => $('#side').classList.toggle('open');
+window.addEventListener('hashchange', route);
+$('#gsearch').addEventListener('input', e => { S.q = e.target.value; if (S.route.page !== 'membros' || S.route.id) go('#/membros'); else render(); });
+$('#todayChip').innerHTML = ic('cal') + new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+const ACTIONS = { close: closeModal };
+
+function boot() {
+  if (DEMO) {
+    DB = DemoDB();
+    $('#demoBar').classList.remove('hide');
+  } else {
+    if (!window.supabase) {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+      sc.onload = boot;
+      sc.onerror = () => { $('#lgBox').innerHTML = '<h1>Sem conexão</h1><p class="sub">Não foi possível carregar a biblioteca do Supabase. Verifique a internet e recarregue a página.</p>'; $('#login').classList.remove('hide'); };
+      document.head.appendChild(sc); return;
+    }
+    DB = SupaDB(CFG);
+    DB.onAuth((ev) => { if (ev === 'PASSWORD_RECOVERY') showLogin('recover'); if (ev === 'SIGNED_OUT' && S.me) { S.me = null; showLogin(); } });
+    if (/type=recovery/.test(location.hash)) { showLogin('recover'); return; }
+  }
+  start();
+}
+
+/* =====================================================================
+   ALFA PESSOAS — telas
+   ===================================================================== */
+
+/* ---------- pequenos gráficos ---------- */
+function ring(p, color) {
+  const v = p == null ? 0 : p, c = 2 * Math.PI * 22;
+  return '<svg class="ring" viewBox="0 0 56 56" role="img" aria-label="' + pctLbl(p) + '"><circle cx="28" cy="28" r="22" fill="none" stroke="#EFEFF5" stroke-width="7"/>' +
+    '<circle cx="28" cy="28" r="22" fill="none" stroke="' + (color || 'var(--red)') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * v / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 28 28)"/>' +
+    '<text x="28" y="32" text-anchor="middle" style="font:700 12px var(--display);fill:var(--ink)">' + (p == null ? '—' : p + '%') + '</text></svg>';
+}
+function hbars(items, opts = {}) {
+  if (!items.length) return '<p class="muted small">Sem dados registrados.</p>';
+  const max = opts.max || Math.max(1, ...items.map(i => i.v || 0));
+  return items.map(i => '<div class="hbar"><span class="lb" title="' + esc(i.l) + '">' + esc(i.l) + '</span><div class="bar ' + (i.cls || '') + '"><i style="width:' + Math.round((i.v || 0) / max * 100) + '%;' + (i.c ? 'background:' + i.c : '') + '"></i></div><span class="v">' + esc(i.d != null ? i.d : i.v) + '</span></div>').join('');
+}
+function stack(parts) {
+  const tot = parts.reduce((s, p) => s + p.v, 0);
+  if (!tot) return '<p class="muted small">Sem metas registradas.</p>';
+  return '<div class="stackbar" role="img" aria-label="' + parts.map(p => p.l + ': ' + p.v).join(', ') + '">' + parts.filter(p => p.v).map(p => '<i style="width:' + (p.v / tot * 100) + '%;background:' + p.c + '" title="' + esc(p.l + ': ' + p.v) + '"></i>').join('') + '</div>' +
+    '<div class="legend">' + parts.map(p => '<span style="--c:' + p.c + '">' + esc(p.l) + ' · <b>' + p.v + '</b></span>').join('') + '</div>';
+}
+function months(n) { const out = [], d = new Date(); d.setDate(1); for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + pad(x.getMonth() + 1)); } return out; }
+function evoChart(mlist) {
+  const ms = months(12), ids = new Set(mlist.map(m => m.id));
+  const concl = ms.map(ym => S.data.pdi_historico.filter(h => ids.has(h.membro_id) && h.status_novo === 'Concluída' && h.status_anterior !== 'Concluída' && String(h.alterado_em).slice(0, 7) === ym).length);
+  const conq = ms.map(ym => S.data.conquistas.filter(c => ids.has(c.membro_id) && String(c.data).slice(0, 7) === ym).length);
+  const fb = ms.map(ym => S.data.feedbacks.filter(c => ids.has(c.membro_id) && String(c.data).slice(0, 7) === ym).length);
+  if (![...concl, ...conq, ...fb].some(Boolean)) return '<p class="muted small">Ainda não há registros datados nos últimos 12 meses.</p>';
+  const W = 640, H = 210, L = 28, B = 26, top = 10, max = Math.max(2, ...concl, ...conq, ...fb), cw = (W - L - 8) / ms.length;
+  const y = v => top + (H - top - B) * (1 - v / max);
+  const ticks = [0, Math.round(max / 2), max];
+  let s = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Metas concluídas, conquistas e feedbacks por mês">';
+  ticks.forEach(t => { s += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#EFEFF5"/><text x="' + (L - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + t + '</text>'; });
+  ms.forEach((ym, i) => {
+    const x = L + i * cw, bw = Math.min(10, cw / 4);
+    s += '<rect x="' + (x + cw / 2 - bw - 1) + '" y="' + y(conq[i]) + '" width="' + bw + '" height="' + (H - B - y(conq[i])) + '" rx="3" fill="#6D4AE8"><title>' + monthLbl(ym) + ': ' + conq[i] + ' conquistas</title></rect>';
+    s += '<rect x="' + (x + cw / 2 + 1) + '" y="' + y(fb[i]) + '" width="' + bw + '" height="' + (H - B - y(fb[i])) + '" rx="3" fill="#9AC0F5"><title>' + monthLbl(ym) + ': ' + fb[i] + ' feedbacks</title></rect>';
+    if (i % (ms.length > 8 && innerWidth < 600 ? 2 : 1) === 0) s += '<text x="' + (x + cw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + monthLbl(ym) + '</text>';
+  });
+  s += '<polyline fill="none" stroke="#D3122B" stroke-width="2.5" stroke-linejoin="round" points="' + concl.map((v, i) => (L + i * cw + cw / 2) + ',' + y(v)).join(' ') + '"/>';
+  concl.forEach((v, i) => { s += '<circle cx="' + (L + i * cw + cw / 2) + '" cy="' + y(v) + '" r="3.5" fill="#fff" stroke="#D3122B" stroke-width="2"><title>' + monthLbl(ms[i]) + ': ' + v + ' metas concluídas</title></circle>'; });
+  return s + '</svg><div class="legend"><span style="--c:#D3122B">Metas concluídas</span><span style="--c:#6D4AE8">Conquistas</span><span style="--c:#9AC0F5">Feedbacks</span></div>';
+}
+function kpi(n, l, h, cls, icon) { return '<div class="kpi ' + cls + '">' + (icon ? '<div class="ic">' + ic(icon) + '</div>' : '') + '<div class="n">' + esc(n) + '</div><div class="l">' + esc(l) + '</div>' + (h ? '<div class="h">' + esc(h) + '</div>' : '') + '</div>'; }
+function memberSelect(page, sel) {
+  const ms = S.data.membros; if (!ms.length) return '';
+  return '<div class="filters" style="max-width:420px"><select class="inp" data-nav-select aria-label="Selecionar membro"><option value="#/' + page + '">Selecione um membro…</option>' + ms.map(m => '<option value="#/' + page + '/' + m.id + '"' + (m.id === sel ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></div>';
+}
+document.addEventListener('change', e => { if (e.target.matches('[data-nav-select]')) go(e.target.value); else if (e.target.matches('[data-filt]')) { S.filt[e.target.dataset.filt] = e.target.value; render(); } });
+const noAccess = what => '<div class="empty">' + ic('lock') + '<p style="margin-top:6px">' + (what || 'Membro não encontrado ou você não tem permissão para acessá-lo.') + '</p></div>';
+const filtSel = (k, label, opts) => '<select class="inp" data-filt="' + k + '" aria-label="' + esc(label) + '"><option value="">' + esc(label) + '</option>' + opts.map(o => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (S.filt[k] === v ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('') + '</select>';
+
+/* =====================================================================
+   1. PAINEL INICIAL
+   ===================================================================== */
+function vInicio(v) {
+  const ms = ativos(), ids = new Set(ms.map(m => m.id)), lim = +cfg('limite_membros') || 25;
+  const metas = S.data.pdi_metas.filter(g => ids.has(g.membro_id));
+  const pcts = ms.map(m => pct(m.id)).filter(p => p != null);
+  const media = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null;
+  const atr = metas.filter(atrasada), t = today(), t30 = addDays(t, 30), t90 = addDays(t, -90);
+  const conq = S.data.conquistas.filter(c => ids.has(c.membro_id)).sort((a, b) => a.data < b.data ? 1 : -1);
+  const fbs = S.data.feedbacks.filter(f => ids.has(f.membro_id));
+  const r = S.data.resumo || {};
+  head('Painel inicial', isDir() ? 'Visão geral da Diretoria de Gestão de Pessoas' : 'Seus afilhados e o que precisa de atenção', isDir() ? '<button class="btn red" data-act="newMember">' + ic('plus') + 'Novo membro</button>' : '');
+
+  const prazos = [].concat(
+    metas.filter(g => g.prazo && g.prazo >= t && g.prazo <= t30 && !['Concluída', 'Suspensa'].includes(g.status)).map(g => ({ d: g.prazo, m: g.membro_id, l: 'Meta do PDI: ' + g.meta, h: '#/membros/' + g.membro_id + '/pdi' })),
+    fbs.filter(f => f.prazo_retorno && f.prazo_retorno >= t && f.prazo_retorno <= t30 && f.status !== 'Concluído').map(f => ({ d: f.prazo_retorno, m: f.membro_id, l: 'Retorno de feedback', h: '#/membros/' + f.membro_id + '/feedbacks' })),
+    S.data.carreira_etapas.filter(e => ids.has(e.membro_id) && !e.alcancada && e.prazo_estimado && e.prazo_estimado >= t && e.prazo_estimado <= t30).map(e => ({ d: e.prazo_estimado, m: e.membro_id, l: 'Etapa de carreira: ' + e.titulo, h: '#/membros/' + e.membro_id + '/carreira' }))
+  ).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 7);
+
+  let h = '<div class="hero"><div><h2>Olá, ' + esc(S.me.nome.split(' ')[0]) + '</h2><p>' + (isDir()
+    ? plural(ms.length, 'membro ativo', 'membros ativos') + ' de ' + lim + ' vagas · ' + plural(atr.length, 'meta atrasada', 'metas atrasadas') + ' · ' + plural(r.pendentes || 0, 'acompanhamento em aberto', 'acompanhamentos em aberto')
+    : 'Você acompanha ' + plural(ms.length, 'afilhado', 'afilhados') + '. ' + (atr.length ? plural(atr.length, 'meta precisa', 'metas precisam') + ' de atenção.' : 'Nenhuma meta atrasada.')) + '</p></div>' +
+    '<button class="btn" data-go="#/indicadores">' + ic('chart') + 'Ver indicadores</button></div>';
+
+  h += '<div class="grid g4">' +
+    kpi(ms.length + (isDir() ? ' / ' + lim : ''), isDir() ? 'Membros ativos' : 'Afilhados', isDir() ? 'Vagas ocupadas' : 'Sob sua responsabilidade', 'k-dark', 'users') +
+    kpi(media == null ? '—' : media + '%', 'Conclusão média do PDI', pcts.length ? 'Entre ' + plural(pcts.length, 'membro', 'membros') + ' com metas' : 'Nenhuma meta cadastrada', 'k-red', 'target') +
+    kpi(metas.filter(g => g.status === 'Concluída').length + ' / ' + metas.filter(g => g.status !== 'Suspensa').length, 'Metas concluídas', 'Metas suspensas não entram', 'k-ok', 'check') +
+    kpi(atr.length, 'Metas atrasadas', 'Status “Atrasada” ou prazo vencido', 'k-warn', 'alert') +
+    kpi(conq.filter(c => c.data >= t90).length, 'Conquistas', 'Últimos 90 dias', 'k-pur', 'trophy') +
+    kpi(fbs.filter(f => f.data >= t90).length, 'Feedbacks', 'Últimos 90 dias', 'k-info', 'chat') + '</div>';
+
+  h += '<div class="grid g21 mt"><div class="stack" style="gap:16px">';
+  if (isDir()) {
+    const by = responsaveis().map(p => ({ l: p.nome, v: ms.filter(m => m.padrinho_id === p.id).length })).filter(x => x.v);
+    const sem = ms.filter(m => !m.padrinho_id || !responsaveis().some(p => p.id === m.padrinho_id)).length;
+    if (sem) by.push({ l: 'Sem responsável ativo', v: sem, c: '#A86A06' });
+    h += '<div class="card"><div class="hd"><h3>Distribuição por responsável</h3><button class="btn sm" data-go="#/acessos">Redistribuir</button></div>' + hbars(by) + '</div>';
+  } else {
+    h += '<div class="card"><div class="hd"><h3>Meus afilhados</h3></div>' + (ms.length ? '<div class="mcards">' + ms.map(miniCard).join('') + '</div>' : '<p class="muted">Nenhum membro vinculado a você no momento.</p>') + '</div>';
+  }
+  h += '<div class="card"><div class="hd"><h3>PDIs com metas atrasadas</h3><span class="muted">' + plural(atr.length, 'meta', 'metas') + '</span></div>' + (atr.length
+    ? '<div class="tw"><table><thead><tr><th>Membro</th><th>Meta</th><th>Prazo</th><th>Status</th></tr></thead><tbody>' + atr.sort((a, b) => (a.prazo || '') < (b.prazo || '') ? -1 : 1).slice(0, 8).map(g => '<tr><td><a href="#/membros/' + g.membro_id + '/pdi">' + esc((membro(g.membro_id) || {}).nome) + '</a></td><td>' + esc(g.meta) + '</td><td>' + fmt(g.prazo) + '</td><td>' + pill(g.status, STATUS_META) + (g.status !== 'Atrasada' ? ' <span class="small muted">prazo vencido</span>' : '') + '</td></tr>').join('') + '</tbody></table></div>'
+    : '<p class="muted">Nenhuma meta atrasada.</p>') + '</div></div>';
+
+  h += '<div class="stack" style="gap:16px">';
+  h += '<div class="card"><div class="hd"><h3>' + ic('shield') + ' Acompanhamento individual</h3><button class="btn sm" data-go="#/atencao">Abrir</button></div>' +
+    '<p class="small muted" style="margin-bottom:10px">Só contagens. Os detalhes ficam no módulo confidencial.</p>' +
+    '<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">' + kpi(r.pendentes || 0, 'Em aberto', '', 'k-red') + kpi(r.conversas_7_dias || 0, 'Conversas em 7 dias', '', 'k-info') + kpi(r.revisao_vencida || 0, 'Revisão vencida', '', 'k-warn') + (isDir() ? kpi(r.descarte_vencido || 0, 'Descarte vencido', '', 'k-dark') : '') + '</div></div>';
+  h += '<div class="card"><div class="hd"><h3>Próximos prazos</h3><span class="muted">30 dias</span></div>' + (prazos.length ? '<div class="stack">' + prazos.map(p => '<a class="row nowrap" href="' + p.h + '" style="text-decoration:none;color:inherit">' + avatar((membro(p.m) || {}).nome, 'sm') + '<span style="flex:1;min-width:0"><b class="small" style="display:block">' + esc((membro(p.m) || {}).nome) + '</b><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.l) + '</span></span><span class="pill nodot ' + (p.d <= addDays(t, 7) ? 'p-red' : '') + '">' + fmt(p.d) + '</span></a>').join('') + '</div>' : '<p class="muted small">Nada vence nos próximos 30 dias.</p>') + '</div>';
+  h += '<div class="card"><div class="hd"><h3>Conquistas recentes</h3><button class="btn sm" data-go="#/conquistas">Todas</button></div>' + (conq.length ? '<div class="stack">' + conq.slice(0, 4).map(c => '<div class="row nowrap">' + avatar((membro(c.membro_id) || {}).nome, 'sm') + '<span style="flex:1;min-width:0"><b class="small" style="display:block">' + esc(c.descricao) + '</b><span class="small muted">' + esc((membro(c.membro_id) || {}).nome) + ' · ' + fmt(c.data) + '</span></span></div>').join('') + '</div>' : '<p class="muted small">Nenhuma conquista registrada.</p>') + '</div>';
+  if (isDir()) h += '<div class="card"><div class="hd"><h3>Alertas administrativos</h3></div>' + adminAlerts() + '</div>';
+  h += '</div></div>';
+  v.innerHTML = h;
+}
+function adminAlerts() {
+  const a = [], lim = +cfg('limite_membros') || 25, r = S.data.resumo || {};
+  const pend = S.data.perfis.filter(p => p.papel === 'pendente' && p.ativo).length;
+  if (pend) a.push(['key', plural(pend, 'conta aguarda', 'contas aguardam') + ' liberação de perfil', '#/acessos']);
+  const sem = ativos().filter(m => !m.padrinho_id).length;
+  if (sem) a.push(['users', plural(sem, 'membro sem', 'membros sem') + ' responsável de apadrinhamento', '#/acessos']);
+  const inat = ativos().filter(m => m.padrinho_id && !responsaveis().some(p => p.id === m.padrinho_id)).length;
+  if (inat) a.push(['alert', plural(inat, 'membro vinculado', 'membros vinculados') + ' a responsável desativado', '#/acessos']);
+  const venc = S.data.pdi_metas.filter(g => vencida(g) && g.status !== 'Atrasada').length;
+  if (venc) a.push(['clock', plural(venc, 'meta com', 'metas com') + ' prazo vencido e status não atualizado', '#/pdi']);
+  if (r.revisao_vencida) a.push(['shield', plural(r.revisao_vencida, 'registro confidencial precisa', 'registros confidenciais precisam') + ' de revisão', '#/atencao']);
+  if (r.descarte_vencido) a.push(['trash', plural(r.descarte_vencido, 'registro confidencial passou', 'registros confidenciais passaram') + ' da data de descarte', '#/atencao']);
+  if (ativos().length >= lim) a.push(['alert', 'Limite de ' + lim + ' membros ativos atingido', '#/acessos']);
+  const semPdi = ativos().filter(m => !of('pdi_metas', m.id).length).length;
+  if (semPdi) a.push(['target', plural(semPdi, 'membro ativo ainda sem', 'membros ativos ainda sem') + ' metas de PDI', '#/pdi']);
+  if (!a.length) return '<p class="muted small">Nenhum alerta no momento.</p>';
+  return '<div class="stack">' + a.map(x => '<a class="row nowrap" href="' + x[2] + '" style="text-decoration:none;color:inherit"><span class="kpi k-warn" style="padding:7px;border-radius:9px">' + ic(x[0]) + '</span><span class="small">' + esc(x[1]) + '</span></a>').join('') + '</div>';
+}
+function miniCard(m) {
+  const p = pct(m.id);
+  return '<a class="mcard" href="#/membros/' + m.id + '"><div class="who">' + avatar(m.nome) + '<div><b>' + esc(m.nome) + '</b><span class="small muted">' + esc(m.cargo || 'Sem cargo') + '</span></div></div>' +
+    '<div><div class="row between small"><span class="muted">PDI</span><b>' + pctLbl(p) + '</b></div><div class="bar" style="margin-top:4px"><i style="width:' + (p || 0) + '%"></i></div></div>' +
+    '<div class="row small muted"><span>' + plural(of('conquistas', m.id).length, 'conquista', 'conquistas') + '</span><span>·</span><span>' + plural(of('feedbacks', m.id).length, 'feedback', 'feedbacks') + '</span></div></a>';
+}
+
+/* =====================================================================
+   2. MEMBROS E PERFIL
+   ===================================================================== */
+function filteredMembers() {
+  const q = norm(S.q);
+  return S.data.membros.filter(m => (!q || norm([m.nome, m.cargo, m.area, m.semestre, m.curso].join(' ')).includes(q)) &&
+    (!S.filt.mstatus || m.status === S.filt.mstatus) && (!S.filt.mresp || (S.filt.mresp === '_sem' ? !m.padrinho_id : m.padrinho_id === S.filt.mresp)) &&
+    (!S.filt.mpdi || (S.filt.mpdi === 'com' ? of('pdi_metas', m.id).length : !of('pdi_metas', m.id).length)));
+}
+function memberFilters() {
+  return '<div class="filters">' + filtSel('mstatus', 'Todos os status', Object.keys(STATUS_MEMBRO)) +
+    (isDir() ? filtSel('mresp', 'Todos os responsáveis', responsaveis().map(p => [p.id, p.nome]).concat([['_sem', 'Sem responsável']])) : '') +
+    filtSel('mpdi', 'PDI: todos', [['com', 'Com metas de PDI'], ['sem', 'Sem metas de PDI']]) + '</div>';
+}
+function vMembros(v) {
+  if (S.route.id) return vPerfil(v);
+  const list = filteredMembers(), lim = +cfg('limite_membros') || 25;
+  head('Membros', isDir() ? ativos().length + ' de ' + lim + ' vagas ocupadas' : 'Somente seus afilhados aparecem aqui', isDir() ? '<button class="btn red" data-act="newMember">' + ic('plus') + 'Novo membro</button>' : '');
+  v.innerHTML = memberFilters() + (S.q ? '<p class="small muted" style="margin:-4px 0 10px">Busca: “' + esc(S.q) + '” · ' + plural(list.length, 'resultado', 'resultados') + '</p>' : '') +
+    (list.length ? '<div class="mcards">' + list.map(m => {
+      const p = pct(m.id);
+      return '<a class="mcard" href="#/membros/' + m.id + '"><div class="row between nowrap"><div class="who">' + avatar(m.nome) + '<div><b>' + esc(m.nome) + '</b><span class="small muted">' + esc(m.cargo || 'Sem cargo') + (m.area ? ' · ' + esc(m.area) : '') + '</span></div></div>' + pill(m.status, STATUS_MEMBRO) + '</div>' +
+        '<div class="row nowrap" style="gap:12px">' + ring(p) + '<div class="small" style="flex:1;min-width:0"><div class="muted">Responsável</div><b style="font-weight:600">' + esc(m.padrinho_id ? pnome(m.padrinho_id) : 'Não definido') + '</b><div class="muted" style="margin-top:4px">' + plural(of('pdi_metas', m.id).length, 'meta', 'metas') + ' · ' + plural(of('conquistas', m.id).length, 'conquista', 'conquistas') + '</div></div></div></a>';
+    }).join('') + '</div>' : '<div class="empty">' + (S.data.membros.length ? 'Nenhum membro encontrado com esses filtros.' : (isDir() ? 'Nenhum membro cadastrado. Use “Novo membro” para começar.' : 'Nenhum membro está vinculado a você.')) + '</div>');
+}
+const TABS = [['geral', 'Visão geral'], ['trajetoria', 'Trajetória'], ['pdi', 'PDI'], ['carreira', 'Plano de carreira'], ['conquistas', 'Conquistas'], ['feedbacks', 'Feedbacks'], ['cargos', 'Cargos e funções'], ['atencao', 'Atenção', 'shield']];
+function vPerfil(v) {
+  const m = membro(S.route.id);
+  head('Perfil do membro', '', '<button class="btn" data-go="#/membros">' + ic('back') + 'Todos os membros</button>');
+  if (!m) { v.innerHTML = noAccess(); return; }
+  const tab = TABS.some(t => t[0] === S.route.tab) ? S.route.tab : 'geral', p = pct(m.id);
+  const et = of('carreira_etapas', m.id);
+  const list = filteredMembers();
+  let h = '<div class="md"><div class="mlist no-print">' + '<div class="small muted" style="padding:2px 6px 8px">' + plural(list.length, 'membro', 'membros') + '</div>' + list.map(x => '<a class="mi" href="#/membros/' + x.id + '/' + tab + '" aria-current="' + (x.id === m.id) + '">' + avatar(x.nome, 'sm') + '<span class="nm"><b>' + esc(x.nome) + '</b><small>' + esc(x.cargo || '') + '</small></span>' + (x.status !== 'Ativo' ? '<span class="pill nodot ' + (STATUS_MEMBRO[x.status] || '') + '" style="font-size:10.5px">' + esc(x.status) + '</span>' : '') + '</a>').join('') + '</div><div style="min-width:0">';
+  h += '<div class="card"><div class="phead">' + avatar(m.nome, 'lg') + '<div class="t"><h2>' + esc(m.nome) + '</h2><div class="row" style="margin-top:6px"><span class="pill nodot p-red">' + esc(m.cargo || 'Sem cargo') + '</span>' + pill(m.status, STATUS_MEMBRO) + '<span class="small muted">' + ic('users', 'style="width:14px;height:14px;vertical-align:-2px"') + ' Responsável: <b>' + esc(m.padrinho_id ? pnome(m.padrinho_id) : 'não definido') + '</b></span></div></div>' +
+    '<div class="row no-print">' + '<button class="btn sm" data-act="editMember" data-id="' + m.id + '">' + ic('edit') + 'Editar</button>' + '<button class="btn sm" data-go="#/relatorio/' + m.id + '">' + ic('file') + 'Relatório</button>' +
+    (isDir() ? '<button class="btn sm" data-act="transferMember" data-id="' + m.id + '">' + ic('swap') + 'Transferir</button><button class="btn sm ghost" data-act="delMember" data-id="' + m.id + '" aria-label="Excluir membro">' + ic('trash') + '</button>' : '') + '</div></div>' +
+    '<div class="grid g4" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">' +
+    kpi(pctLbl(p), 'PDI concluído', '', 'k-red') + kpi(of('pdi_metas', m.id).filter(g => g.status === 'Concluída').length + '/' + metasValidas(m.id).length, 'Metas', '', 'k-ok') +
+    kpi(of('conquistas', m.id).length, 'Conquistas', '', 'k-pur') + kpi(of('feedbacks', m.id).length, 'Feedbacks', '', 'k-info') + kpi(et.filter(e => e.alcancada).length + '/' + et.length, 'Etapas de carreira', '', 'k-teal') + '</div></div>';
+  h += '<div class="tabs" role="tablist">' + TABS.map(t => '<button role="tab" aria-selected="' + (t[0] === tab) + '" data-go="#/membros/' + m.id + '/' + t[0] + '">' + (t[2] ? ic(t[2], 'style="width:14px;height:14px"') : '') + t[1] + '</button>').join('') + '</div><div id="tabBody">';
+  const T = { geral: cGeral, trajetoria: cTrajetoria, pdi: cPDI, carreira: cCarreira, conquistas: cConquistas, feedbacks: cFeedbacks, cargos: cCargos, atencao: cAtencaoMembro };
+  h += (T[tab] || cGeral)(m) + '</div></div></div>';
+  v.innerHTML = h;
+  if (tab === 'atencao') loadAtMember(m.id);
+}
+function cGeral(m) {
+  const F = [['Cargo atual', m.cargo], ['Área', m.area], ['Semestre', m.semestre], ['Curso', m.curso], ['Instituição', m.instituicao], ['Entrada na Alfa', fmt(m.data_entrada)], ['Efetivação', fmt(m.data_efetivacao)], ['Status', m.status], ['Responsável', m.padrinho_id ? pnome(m.padrinho_id) : '—'], ['Tempo desde a efetivação', m.data_efetivacao ? Math.max(0, Math.round((new Date() - new Date(m.data_efetivacao)) / 2629800000)) + ' meses' : '—']];
+  const plano = S.data.carreira_planos.find(c => c.membro_id === m.id);
+  const proxima = of('carreira_etapas', m.id).filter(e => !e.alcancada).sort((a, b) => a.ordem - b.ordem)[0];
+  return '<div class="grid g2"><div class="card"><div class="hd"><h3>Cadastro</h3></div><div class="meta">' + F.map(f => '<div><span>' + f[0] + '</span><b>' + esc(f[1] || '—') + '</b></div>').join('') + '</div></div>' +
+    '<div class="stack" style="gap:16px"><div class="card"><div class="hd"><h3>Observações importantes</h3></div><p class="pre small">' + esc(m.observacoes || 'Nenhuma observação registrada.') + '</p><p class="small muted" style="margin-top:8px">Somente informações profissionais. Situações pessoais ficam no módulo de Atenção, com nível de acesso próprio.</p></div>' +
+    '<div class="card"><div class="hd"><h3>Próximo passo de carreira</h3><a class="small" href="#/membros/' + m.id + '/carreira">Ver plano</a></div>' + (proxima ? '<b>' + esc(proxima.titulo) + '</b><p class="small muted">Previsão: ' + fmt(proxima.prazo_estimado) + '</p>' : '<p class="small muted">' + (plano ? 'Todas as etapas cadastradas foram alcançadas.' : 'Plano de carreira ainda não preenchido.') + '</p>') + '</div></div></div>';
+}
+function cTrajetoria(m) {
+  const ev = [];
+  if (m.data_entrada) ev.push([m.data_entrada, 'Entrada na Alfa', '', 'c-dark']);
+  if (m.data_efetivacao) ev.push([m.data_efetivacao, 'Efetivação', '', 'c-dark']);
+  of('historico_cargos', m.id).filter(c => !['Entrada', 'Efetivação'].includes(c.tipo)).forEach(c => ev.push([c.data_inicio, c.tipo + ': ' + c.cargo, c.responsabilidades, 'c-info']));
+  of('conquistas', m.id).forEach(c => ev.push([c.data, 'Conquista: ' + c.descricao, [c.projeto, c.resultados].filter(Boolean).join(' · '), 'c-pur']));
+  of('pdi_historico', m.id).filter(h => h.status_novo === 'Concluída' && h.status_anterior !== 'Concluída').forEach(h => ev.push([String(h.alterado_em).slice(0, 10), 'Meta do PDI concluída', h.meta_texto, 'c-ok']));
+  of('carreira_etapas', m.id).filter(e => e.alcancada && e.data_alcance).forEach(e => ev.push([e.data_alcance, 'Etapa de carreira alcançada: ' + e.titulo, '', 'c-ok']));
+  of('feedbacks', m.id).forEach(f => ev.push([f.data, 'Feedback ' + f.tipo.toLowerCase(), f.descricao, '']));
+  ev.sort((a, b) => a[0] < b[0] ? 1 : -1);
+  return '<div class="card"><div class="hd"><h3>Linha do tempo desde a entrada</h3><span class="muted">' + plural(ev.length, 'marco', 'marcos') + '</span></div>' + (ev.length ? '<div class="tl">' + ev.map(e => '<div class="ev ' + e[3] + '"><small>' + fmt(e[0]) + '</small><div class="strong">' + esc(e[1]) + '</div>' + (e[2] ? '<div class="small muted pre">' + esc(e[2]) + '</div>' : '') + '</div>').join('') + '</div>' : '<p class="muted">Nenhum registro ainda.</p>') + '</div>';
+}
+
+/* ---------- PDI ---------- */
+function cPDI(m) {
+  const gs = of('pdi_metas', m.id).sort((a, b) => (a.prazo || '9') < (b.prazo || '9') ? -1 : 1), p = pct(m.id);
+  const cnt = s => gs.filter(g => g.status === s).length;
+  const hist = of('pdi_historico', m.id).sort((a, b) => a.alterado_em < b.alterado_em ? 1 : -1);
+  let h = '<div class="card"><div class="row between"><div class="row nowrap">' + ring(p) + '<div><h3>Plano de Desenvolvimento Individual</h3><p class="small muted">Concluídas ÷ metas registradas (suspensas não entram) · última atualização ' + (gs.length ? fmtDT(gs.map(g => g.atualizado_em).sort().pop()) : '—') + '</p></div></div>' +
+    '<button class="btn red" data-act="newMeta" data-mid="' + m.id + '">' + ic('plus') + 'Nova meta</button></div><div style="margin-top:14px">' +
+    stack([{ l: 'Concluída', v: cnt('Concluída'), c: '#17804D' }, { l: 'Em andamento', v: cnt('Em andamento'), c: '#2D63D8' }, { l: 'Não iniciada', v: cnt('Não iniciada'), c: '#C9C8D6' }, { l: 'Atrasada', v: cnt('Atrasada'), c: '#D3122B' }, { l: 'Suspensa', v: cnt('Suspensa'), c: '#E0A42E' }]) + '</div></div>';
+  if (!gs.length) h += '<div class="empty mt">Nenhuma meta cadastrada. Defina as metas em conversa com o membro.</div>';
+  const objs = [...new Set(gs.map(g => g.objetivo))];
+  objs.forEach(o => {
+    h += '<h3 style="margin:20px 0 10px;font-size:15px">' + ic('target', 'style="width:16px;height:16px;vertical-align:-3px;color:var(--red)"') + ' ' + esc(o) + '</h3>';
+    gs.filter(g => g.objetivo === o).forEach(g => {
+      h += '<div class="item"><div class="row between nowrap" style="align-items:flex-start"><div style="min-width:0"><h4>' + esc(g.meta) + '</h4><div class="row small" style="margin-top:6px">' + pill(g.status, STATUS_META) + (vencida(g) ? '<span class="pill p-red">prazo vencido</span>' : '') + '<span class="muted">Competência: <b>' + esc(g.competencia) + '</b></span></div></div>' +
+        '<div class="acts no-print"><select class="inp" style="min-height:30px;padding:3px 8px;width:auto;font-size:12.5px" data-meta-status="' + g.id + '" aria-label="Alterar status">' + Object.keys(STATUS_META).map(s => '<option' + (s === g.status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select><button class="btn sm" data-act="editMeta" data-id="' + g.id + '">' + ic('edit') + '</button>' + (isDir() ? '<button class="btn sm ghost" data-act="delMeta" data-id="' + g.id + '" aria-label="Excluir meta">' + ic('trash') + '</button>' : '') + '</div></div>' +
+        '<div class="kv"><div><span>Ações práticas</span>' + esc(g.acoes || '—') + '</div><div><span>Indicador de sucesso</span>' + esc(g.indicador || '—') + '</div><div><span>Início → prazo</span>' + fmt(g.data_inicio) + ' → ' + fmt(g.prazo) + '</div><div><span>Responsável pelo acompanhamento</span>' + esc(g.responsavel || '—') + '</div>' +
+        '<div><span>Evidências</span>' + esc(g.evidencias || '—') + '</div><div><span>Comentários</span><span class="pre" style="display:inline;text-transform:none;letter-spacing:0;font-size:13px;color:inherit">' + esc(g.comentarios || '—') + '</span></div><div><span>Última atualização</span>' + fmtDT(g.atualizado_em) + '</div></div></div>';
+    });
+  });
+  h += '<div class="card mt"><div class="hd"><h3>Histórico de alterações</h3><span class="muted">gerado automaticamente, não pode ser editado</span></div>' + (hist.length ? '<div class="tw"><table><thead><tr><th>Quando</th><th>Meta</th><th>Alteração</th><th>Por</th></tr></thead><tbody>' + hist.slice(0, 40).map(x => '<tr><td>' + fmtDT(x.alterado_em) + '</td><td>' + esc(x.meta_texto) + '</td><td>' + esc(x.operacao) + (x.status_anterior && x.status_novo && x.status_anterior !== x.status_novo ? ': ' + esc(x.status_anterior || '—') + ' → <b>' + esc(x.status_novo) + '</b>' : x.campos ? ' (' + esc(x.campos.join(', ')) + ')' : '') + '</td><td>' + esc(pnome(x.alterado_por)) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Sem alterações registradas.</p>') + '</div>';
+  return h;
+}
+document.addEventListener('change', async e => {
+  const id = e.target.dataset && e.target.dataset.metaStatus; if (!id) return;
+  const g = S.data.pdi_metas.find(x => x.id === id), st = e.target.value;
+  if (st === 'Concluída' && !String(g.evidencias || '').trim()) { e.target.value = g.status; toast('Para concluir, registre a evidência de realização.', true); return metaForm(g, { status: 'Concluída' }); }
+  await act(() => DB.update('pdi_metas', id, { status: st }), 'Status atualizado.');
+});
+function metaForm(g, preset) {
+  const isNew = !g.id, mid = g.membro_id;
+  const objs = [...new Set(of('pdi_metas', mid).map(x => x.objetivo))];
+  formModal(isNew ? 'Nova meta de PDI' : 'Editar meta', 'Membro: <b>' + esc((membro(mid) || {}).nome) + '</b>. Defina a meta junto com o membro.' + (objs.length ? ' Objetivos já usados: ' + objs.map(esc).join('; ') + '.' : ''), [
+    { k: 'objetivo', l: 'Objetivo de desenvolvimento', req: 1, full: 1, max: 500, minlen: 3 },
+    { k: 'competencia', l: 'Competência a desenvolver', req: 1, max: 120 }, { k: 'status', l: 'Status', t: 'sel', o: Object.keys(STATUS_META) },
+    { k: 'meta', l: 'Meta específica', req: 1, full: 1, max: 500, minlen: 3, help: 'Comece com um verbo de ação e um resultado verificável.' },
+    { k: 'acoes', l: 'Ações práticas necessárias', t: 'ta' }, { k: 'indicador', l: 'Indicador de sucesso', full: 1, max: 500, help: 'Como saberemos que a meta foi atingida?' },
+    { k: 'data_inicio', l: 'Data de início', t: 'date', req: 1 }, { k: 'prazo', l: 'Prazo de conclusão', t: 'date' },
+    { k: 'responsavel', l: 'Responsável pelo acompanhamento', max: 120 }, { k: 'evidencias', l: 'Evidências de realização', t: 'ta', help: 'Obrigatório para marcar como Concluída.' },
+    { k: 'comentarios', l: 'Comentários e feedbacks', t: 'ta', max: 4000 }
+  ], Object.assign({ data_inicio: today(), status: 'Não iniciada', responsavel: pnome((membro(mid) || {}).padrinho_id) !== '—' ? pnome((membro(mid) || {}).padrinho_id) : '' }, g, preset || {}), o =>
+    act(() => isNew ? DB.insert('pdi_metas', Object.assign({ id: uuid(), membro_id: mid }, o)) : DB.update('pdi_metas', g.id, o), isNew ? 'Meta criada.' : 'Meta atualizada.'),
+  { validate: o => Object.assign({}, dateOrder(o.data_inicio, o.prazo, 'data_inicio', 'prazo', 'O prazo deve ser igual ou posterior ao início.'), o.status === 'Concluída' && !o.evidencias ? { evidencias: 'Registre a evidência para concluir a meta.' } : null) });
+}
+Object.assign(ACTIONS, {
+  newMeta: d => metaForm({ membro_id: d.mid }),
+  editMeta: d => metaForm(S.data.pdi_metas.find(x => x.id === d.id)),
+  delMeta: d => confirmBox('Excluir meta', 'A exclusão fica registrada no histórico do PDI. Prefira o status “Suspensa” se a meta só foi pausada.', 'Excluir', () => act(() => DB.remove('pdi_metas', d.id), 'Meta excluída.'))
+});
+function vPDI(v) {
+  head('PDI', 'Planos de Desenvolvimento Individual');
+  if (S.route.id) { const m = membro(S.route.id); v.innerHTML = memberSelect('pdi', S.route.id) + (m ? cPDI(m) : noAccess()); return; }
+  const ms = ativos();
+  v.innerHTML = memberSelect('pdi') + (ms.length ? '<div class="card"><div class="hd"><h3>Situação dos PDIs</h3><span class="muted">ordem alfabética, sem ranking</span></div><div class="tw"><table><thead><tr><th>Membro</th><th>Conclusão</th><th>Metas</th><th>Em andamento</th><th>Atrasadas</th><th>Próximo prazo</th></tr></thead><tbody>' +
+    ms.map(m => { const g = of('pdi_metas', m.id), p = pct(m.id), nx = g.filter(x => x.prazo && !['Concluída', 'Suspensa'].includes(x.status)).map(x => x.prazo).sort()[0];
+      return '<tr><td><a href="#/pdi/' + m.id + '">' + esc(m.nome) + '</a></td><td style="min-width:140px"><div class="row nowrap"><div class="bar" style="flex:1"><i style="width:' + (p || 0) + '%"></i></div><b class="small">' + pctLbl(p) + '</b></div></td><td>' + g.length + '</td><td>' + g.filter(x => x.status === 'Em andamento').length + '</td><td>' + (g.filter(atrasada).length ? '<span class="pill p-red">' + g.filter(atrasada).length + '</span>' : '0') + '</td><td>' + fmt(nx) + '</td></tr>'; }).join('') +
+    '</tbody></table></div></div>' : '<div class="empty">Nenhum membro ativo.</div>');
+}
+
+/* ---------- Plano de carreira ---------- */
+function cCarreira(m) {
+  const pl = S.data.carreira_planos.find(c => c.membro_id === m.id) || {};
+  const et = of('carreira_etapas', m.id).sort((a, b) => (a.ordem - b.ordem) || ((a.prazo_estimado || '') < (b.prazo_estimado || '') ? -1 : 1));
+  const nowI = et.findIndex(e => !e.alcancada);
+  const prom = of('historico_cargos', m.id).sort((a, b) => a.data_inicio < b.data_inicio ? 1 : -1);
+  let h = '<div class="card"><div class="hd"><h3>Trajetória na Alfa</h3><button class="btn sm red no-print" data-act="newEtapa" data-mid="' + m.id + '">' + ic('plus') + 'Etapa</button></div>';
+  h += et.length ? '<div class="path">' + et.map((e, i) => '<div class="step ' + (e.alcancada ? 'done' : i === nowI ? 'now' : '') + '"><div class="dot">' + (e.alcancada ? '✓' : i + 1) + '</div><b>' + esc(e.titulo) + '</b><small>' + (e.alcancada ? 'Alcançada em ' + fmt(e.data_alcance) : e.prazo_estimado ? 'Previsão ' + fmt(e.prazo_estimado) : 'Sem previsão') + '</small><div class="row no-print" style="gap:4px;margin-top:6px"><button class="btn sm" data-act="editEtapa" data-id="' + e.id + '">Editar</button>' + (isDir() ? '<button class="btn sm ghost" data-act="delEtapa" data-id="' + e.id + '" aria-label="Excluir etapa">' + ic('trash') + '</button>' : '') + '</div></div>').join('') + '</div>' : '<p class="muted small">Cadastre as etapas da trajetória (cargos ou funções pretendidos) para visualizar o caminho. Cada plano é individual: não existe trilha obrigatória.</p>';
+  h += '</div><div class="grid g2 mt"><div class="card"><div class="hd"><h3>Plano</h3><button class="btn sm no-print" data-act="editPlano" data-mid="' + m.id + '">' + ic('edit') + 'Editar</button></div><div class="meta" style="grid-template-columns:1fr">' +
+    [['Cargo atual', m.cargo], ['Cargos ou funções pretendidos', pl.cargos_pretendidos], ['Competências necessárias para progressão', pl.competencias_necessarias], ['Requisitos para novas responsabilidades', pl.requisitos], ['Metas profissionais', pl.metas_profissionais], ['Prazo estimado', pl.prazo_estimado]].map(f => '<div><span>' + f[0] + '</span><b class="pre" style="font-weight:500">' + esc(f[1] || '—') + '</b></div>').join('') + '</div></div>' +
+    '<div class="stack" style="gap:16px"><div class="card"><div class="hd"><h3>Experiências e capacitações</h3></div><div class="meta" style="grid-template-columns:1fr"><div><span>Experiências adquiridas</span><b class="pre" style="font-weight:500">' + esc(pl.experiencias || '—') + '</b></div><div><span>Capacitações e atividades realizadas</span><b class="pre" style="font-weight:500">' + esc(pl.capacitacoes || '—') + '</b></div></div>' + (pl.atualizado_em ? '<p class="small muted" style="margin-top:10px">Atualizado em ' + fmtDT(pl.atualizado_em) + '</p>' : '') + '</div>' +
+    '<div class="card"><div class="hd"><h3>Conquistas relevantes</h3><a class="small" href="#/membros/' + m.id + '/conquistas">Ver todas</a></div>' + (of('conquistas', m.id).length ? '<ul style="margin:0;padding-left:18px" class="small">' + of('conquistas', m.id).sort((a, b) => a.data < b.data ? 1 : -1).slice(0, 4).map(c => '<li>' + esc(c.descricao) + ' <span class="muted">(' + fmt(c.data) + ')</span></li>').join('') + '</ul>' : '<p class="small muted">Nenhuma registrada.</p>') + '</div></div></div>';
+  h += '<div class="card mt"><div class="hd"><h3>Histórico de promoções e mudanças de cargo</h3><a class="small" href="#/membros/' + m.id + '/cargos">Gerenciar</a></div>' + (prom.length ? '<div class="tw"><table><thead><tr><th>Início</th><th>Tipo</th><th>Cargo ou função</th><th>Responsabilidades</th><th>Fim</th></tr></thead><tbody>' + prom.map(c => '<tr><td>' + fmt(c.data_inicio) + '</td><td>' + esc(c.tipo) + '</td><td>' + esc(c.cargo) + '</td><td class="small">' + esc(c.responsabilidades || '') + '</td><td>' + fmt(c.data_fim) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Sem registros.</p>') + '</div>';
+  return h;
+}
+function vCarreira(v) {
+  head('Plano de carreira', 'Trajetórias individuais, personalizadas para cada membro');
+  if (S.route.id) { const m = membro(S.route.id); v.innerHTML = memberSelect('carreira', S.route.id) + (m ? cCarreira(m) : noAccess()); return; }
+  const ms = ativos();
+  v.innerHTML = memberSelect('carreira') + '<div class="mcards">' + ms.map(m => {
+    const et = of('carreira_etapas', m.id), pl = S.data.carreira_planos.find(c => c.membro_id === m.id), nx = et.filter(e => !e.alcancada).sort((a, b) => a.ordem - b.ordem)[0];
+    return '<a class="mcard" href="#/carreira/' + m.id + '"><div class="who">' + avatar(m.nome) + '<div><b>' + esc(m.nome) + '</b><span class="small muted">' + esc(m.cargo || '') + '</span></div></div><div class="small"><span class="muted">Pretende:</span> <b style="display:inline;font-weight:600">' + esc(pl && pl.cargos_pretendidos || 'não definido') + '</b></div>' +
+      '<div class="small muted">' + (et.length ? et.filter(e => e.alcancada).length + ' de ' + et.length + ' etapas · próxima: ' + esc(nx ? nx.titulo : '—') : 'Sem etapas cadastradas') + '</div></a>';
+  }).join('') + '</div>';
+}
+Object.assign(ACTIONS, {
+  editPlano: d => {
+    const pl = S.data.carreira_planos.find(c => c.membro_id === d.mid);
+    formModal('Plano de carreira', 'Construa o plano com o membro, alinhado às oportunidades reais da Alfa.', [
+      { k: 'cargos_pretendidos', l: 'Cargos ou funções pretendidos', full: 1, max: 1000 },
+      { k: 'competencias_necessarias', l: 'Competências necessárias para progressão', t: 'ta' }, { k: 'requisitos', l: 'Requisitos para assumir novas responsabilidades', t: 'ta' },
+      { k: 'experiencias', l: 'Experiências adquiridas', t: 'ta' }, { k: 'capacitacoes', l: 'Capacitações e atividades realizadas', t: 'ta' },
+      { k: 'metas_profissionais', l: 'Metas profissionais', t: 'ta' }, { k: 'prazo_estimado', l: 'Prazo estimado', max: 120, help: 'Ex.: “até o fim de 2027” ou “próximo processo seletivo”.' }
+    ], pl || {}, o => act(() => pl ? DB.update('carreira_planos', d.mid, o, 'membro_id') : DB.insert('carreira_planos', Object.assign({ membro_id: d.mid }, o)), 'Plano salvo.'));
+  },
+  newEtapa: d => etapaForm({ membro_id: d.mid, ordem: of('carreira_etapas', d.mid).length + 1 }),
+  editEtapa: d => etapaForm(S.data.carreira_etapas.find(x => x.id === d.id)),
+  delEtapa: d => confirmBox('Excluir etapa', 'A etapa será removida da trajetória.', 'Excluir', () => act(() => DB.remove('carreira_etapas', d.id), 'Etapa excluída.'))
+});
+function etapaForm(e) {
+  const isNew = !e.id;
+  formModal(isNew ? 'Nova etapa de carreira' : 'Editar etapa', 'Etapas representam cargos, funções ou marcos que o membro pretende alcançar.', [
+    { k: 'titulo', l: 'Cargo, função ou marco', req: 1, full: 1, max: 160 }, { k: 'descricao', l: 'Descrição', t: 'ta', max: 1000 },
+    { k: 'ordem', l: 'Ordem na trajetória', t: 'num', min: 1, req: 1 }, { k: 'prazo_estimado', l: 'Prazo estimado', t: 'date' },
+    { k: 'alcancada', l: 'Situação', t: 'check', cl: 'Etapa alcançada' }, { k: 'data_alcance', l: 'Data em que foi alcançada', t: 'date' }
+  ], e, o => act(() => isNew ? DB.insert('carreira_etapas', Object.assign({ id: uuid(), membro_id: e.membro_id }, o)) : DB.update('carreira_etapas', e.id, o), 'Etapa salva.'),
+  { validate: o => o.alcancada && !o.data_alcance ? { data_alcance: 'Informe quando a etapa foi alcançada.' } : null });
+}
+
+/* ---------- Conquistas ---------- */
+function conqItem(c, showMember) {
+  const m = membro(c.membro_id) || {};
+  return '<div class="item"><div class="row between nowrap" style="align-items:flex-start"><div class="row nowrap" style="align-items:flex-start;min-width:0">' + (showMember ? avatar(m.nome, 'sm') : '<span class="kpi k-pur" style="padding:7px;border-radius:9px">' + ic('trophy') + '</span>') + '<div style="min-width:0"><h4>' + esc(c.descricao) + '</h4><div class="small muted">' + (showMember ? '<a href="#/membros/' + c.membro_id + '/conquistas">' + esc(m.nome) + '</a> · ' : '') + fmt(c.data) + ' · registrado por ' + esc(pnome(c.registrado_por)) + '</div></div></div>' +
+    '<div class="acts no-print">' + (c.registrado_por === S.me.id || isDir() ? '<button class="btn sm" data-act="editConq" data-id="' + c.id + '">' + ic('edit') + '</button>' : '') + (isDir() ? '<button class="btn sm ghost" data-act="delConq" data-id="' + c.id + '" aria-label="Excluir">' + ic('trash') + '</button>' : '') + '</div></div>' +
+    '<div class="kv">' + [['Projeto ou atividade', c.projeto], ['Responsabilidades assumidas', c.responsabilidades], ['Resultados alcançados', c.resultados], ['Competências demonstradas', c.competencias], ['Reconhecimentos', c.reconhecimentos], ['Evidências', c.evidencias]].filter(x => x[1]).map(x => '<div><span>' + x[0] + '</span>' + esc(x[1]) + '</div>').join('') + '</div></div>';
+}
+function cConquistas(m) {
+  const cs = of('conquistas', m.id).sort((a, b) => a.data < b.data ? 1 : -1);
+  return '<div class="row between" style="margin-bottom:12px"><p class="small muted">Registro qualitativo da evolução. Não gera notas nem classificações.</p><button class="btn red no-print" data-act="newConq" data-mid="' + m.id + '">' + ic('plus') + 'Nova conquista</button></div>' + (cs.length ? cs.map(c => conqItem(c)).join('') : '<div class="empty">Nenhuma conquista registrada.</div>');
+}
+function vConquistas(v) {
+  head('Conquistas e histórico', 'Marcos de cada membro desde a efetivação', S.data.membros.length ? '<button class="btn red" data-act="newConq">' + ic('plus') + 'Nova conquista</button>' : '');
+  const t90 = addDays(today(), -90), ids = new Set(S.data.membros.map(m => m.id));
+  const cs = S.data.conquistas.filter(c => ids.has(c.membro_id) && (!S.filt.cm || c.membro_id === S.filt.cm)).sort((a, b) => a.data < b.data ? 1 : -1);
+  const proms = S.data.historico_cargos.filter(c => ['Promoção', 'Mudança de cargo', 'Nova responsabilidade'].includes(c.tipo) && (!S.filt.cm || c.membro_id === S.filt.cm));
+  let h = '<div class="grid g4">' + kpi(cs.length, 'Conquistas registradas', '', 'k-pur', 'trophy') + kpi(cs.filter(c => c.data >= t90).length, 'Nos últimos 90 dias', '', 'k-red', 'clock') + kpi(new Set(cs.map(c => c.membro_id)).size + ' / ' + S.data.membros.length, 'Membros com conquistas', '', 'k-ok', 'users') + kpi(proms.length, 'Promoções e mudanças', '', 'k-info', 'path') + '</div>';
+  h += '<div class="filters mt">' + filtSel('cm', 'Todos os membros', S.data.membros.map(m => [m.id, m.nome])) + '</div>';
+  const ev = cs.map(c => ({ d: c.data, html: conqItem(c, true) })).concat(proms.map(p => ({ d: p.data_inicio, html: '<div class="item" style="border-left:4px solid var(--info)"><h4>' + esc(p.tipo) + ': ' + esc(p.cargo) + '</h4><div class="small muted"><a href="#/membros/' + p.membro_id + '/cargos">' + esc((membro(p.membro_id) || {}).nome) + '</a> · ' + fmt(p.data_inicio) + '</div>' + (p.responsabilidades ? '<p class="small" style="margin-top:6px">' + esc(p.responsabilidades) + '</p>' : '') + '</div>' }))).sort((a, b) => a.d < b.d ? 1 : -1);
+  let last = '';
+  h += ev.length ? ev.map(e => { const ym = String(e.d).slice(0, 7), g = ym !== last ? '<h3 style="margin:18px 0 8px;font-size:14px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em">' + monthLbl(ym) + '</h3>' : ''; last = ym; return g + e.html; }).join('') : '<div class="empty">Nenhuma conquista registrada.</div>';
+  v.innerHTML = h;
+}
+function conqForm(c) {
+  const isNew = !c.id;
+  formModal(isNew ? 'Nova conquista' : 'Editar conquista', 'Registre fatos e resultados verificáveis.', [
+    { k: 'membro_id', l: 'Membro', t: 'sel', o: S.data.membros.map(m => [m.id, m.nome]), req: 1, dis: !isNew },
+    { k: 'data', l: 'Data da conquista', t: 'date', req: 1 },
+    { k: 'descricao', l: 'Descrição', req: 1, full: 1, max: 1000, minlen: 3 }, { k: 'projeto', l: 'Projeto ou atividade relacionada', max: 200 },
+    { k: 'competencias', l: 'Competências demonstradas', max: 500 }, { k: 'responsabilidades', l: 'Responsabilidades assumidas', t: 'ta', max: 1000 },
+    { k: 'resultados', l: 'Resultados alcançados', t: 'ta', max: 1000 }, { k: 'reconhecimentos', l: 'Reconhecimentos recebidos', max: 500 },
+    { k: 'evidencias', l: 'Evidências ou documentos relacionados', max: 1000, help: 'Ex.: link da pasta, nome do arquivo ou ata.' }
+  ], Object.assign({ data: today(), membro_id: S.route.id && membro(S.route.id) ? S.route.id : (S.data.membros[0] || {}).id }, c), o =>
+    act(() => isNew ? DB.insert('conquistas', Object.assign({ id: uuid(), registrado_por: S.me.id }, o)) : DB.update('conquistas', c.id, o), 'Conquista salva.'),
+  { validate: o => o.data > today() ? { data: 'A data não pode estar no futuro.' } : null });
+}
+Object.assign(ACTIONS, {
+  newConq: d => conqForm(d.mid ? { membro_id: d.mid } : {}),
+  editConq: d => conqForm(S.data.conquistas.find(x => x.id === d.id)),
+  delConq: d => confirmBox('Excluir conquista', 'A exclusão fica registrada na auditoria.', 'Excluir', () => act(() => DB.remove('conquistas', d.id), 'Conquista excluída.'))
+});
+
+/* ---------- Feedbacks ---------- */
+function fbItem(f, showMember) {
+  const m = membro(f.membro_id) || {}, canEd = f.registrado_por === S.me.id || isDir(), late = f.prazo_retorno && f.prazo_retorno < today() && f.status !== 'Concluído';
+  return '<div class="item"><div class="row between nowrap" style="align-items:flex-start"><div class="row nowrap" style="align-items:flex-start;min-width:0">' + (showMember ? avatar(m.nome, 'sm') : '') + '<div style="min-width:0"><div class="row small">' + (showMember ? '<a class="strong" href="#/membros/' + f.membro_id + '/feedbacks">' + esc(m.nome) + '</a>' : '') + '<span class="pill nodot p-dark">' + esc(f.tipo) + '</span>' + pill(f.status, STATUS_FB) + (late ? '<span class="pill p-red">retorno vencido</span>' : '') + '</div><div class="small muted" style="margin-top:4px">' + fmt(f.data) + ' · registrado por ' + esc(pnome(f.registrado_por)) + '</div></div></div>' +
+    '<div class="acts no-print">' + (canEd ? '<button class="btn sm" data-act="evolFb" data-id="' + f.id + '">Registrar evolução</button><button class="btn sm" data-act="editFb" data-id="' + f.id + '" aria-label="Editar">' + ic('edit') + '</button>' : '') + (isDir() ? '<button class="btn sm ghost" data-act="delFb" data-id="' + f.id + '" aria-label="Excluir">' + ic('trash') + '</button>' : '') + '</div></div>' +
+    '<p class="pre" style="margin-top:10px">' + esc(f.descricao) + '</p><div class="kv">' + [['Pontos positivos', f.pontos_positivos], ['Oportunidades de desenvolvimento', f.oportunidades], ['Ações acordadas', f.acoes_acordadas], ['Prazo de retorno', f.prazo_retorno ? fmt(f.prazo_retorno) : null], ['Evolução após a conversa', f.evolucao]].filter(x => x[1]).map(x => '<div><span>' + x[0] + '</span><span class="pre" style="display:inline;text-transform:none;letter-spacing:0;font-size:13px;color:inherit">' + esc(x[1]) + '</span></div>').join('') + '</div></div>';
+}
+function cFeedbacks(m) {
+  const fs = of('feedbacks', m.id).sort((a, b) => a.data < b.data ? 1 : -1);
+  return '<div class="row between" style="margin-bottom:12px"><p class="small muted">Observações objetivas e respeitosas, ligadas ao desenvolvimento.</p><button class="btn red no-print" data-act="newFb" data-mid="' + m.id + '">' + ic('plus') + 'Novo feedback</button></div>' + (fs.length ? fs.map(f => fbItem(f)).join('') : '<div class="empty">Nenhum feedback registrado.</div>');
+}
+function vFeedbacks(v) {
+  head('Feedbacks e observações', 'Histórico de conversas e ações acordadas', S.data.membros.length ? '<button class="btn red" data-act="newFb">' + ic('plus') + 'Novo feedback</button>' : '');
+  const ids = new Set(S.data.membros.map(m => m.id)), t = today();
+  const all = S.data.feedbacks.filter(f => ids.has(f.membro_id));
+  const fs = all.filter(f => (!S.filt.fm || f.membro_id === S.filt.fm) && (!S.filt.fs || f.status === S.filt.fs) && (!S.filt.ft || f.tipo === S.filt.ft)).sort((a, b) => a.data < b.data ? 1 : -1);
+  const pend = all.filter(f => f.status !== 'Concluído' && (f.acoes_acordadas || f.prazo_retorno)).sort((a, b) => (a.prazo_retorno || '9') < (b.prazo_retorno || '9') ? -1 : 1);
+  let h = '<div class="grid g4">' + kpi(all.length, 'Feedbacks realizados', '', 'k-info', 'chat') + kpi(all.filter(f => f.status === 'Aberto').length, 'Abertos', '', 'k-warn', 'clock') + kpi(all.filter(f => f.status === 'Em acompanhamento').length, 'Em acompanhamento', '', 'k-pur', 'eye') + kpi(all.filter(f => f.prazo_retorno && f.prazo_retorno < t && f.status !== 'Concluído').length, 'Retornos vencidos', '', 'k-red', 'alert') + '</div>';
+  h += '<div class="card mt"><div class="hd"><h3>Ações pendentes</h3><span class="muted">' + plural(pend.length, 'ação', 'ações') + '</span></div>' + (pend.length ? '<div class="tw"><table><thead><tr><th>Membro</th><th>Ações acordadas</th><th>Retorno</th><th>Status</th></tr></thead><tbody>' + pend.slice(0, 10).map(f => '<tr><td><a href="#/membros/' + f.membro_id + '/feedbacks">' + esc((membro(f.membro_id) || {}).nome) + '</a></td><td class="small">' + esc(f.acoes_acordadas || '—') + '</td><td>' + (f.prazo_retorno ? '<span class="pill nodot ' + (f.prazo_retorno < t ? 'p-red' : '') + '">' + fmt(f.prazo_retorno) + '</span>' : '—') + '</td><td>' + pill(f.status, STATUS_FB) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Nenhuma ação pendente.</p>') + '</div>';
+  h += '<div class="filters mt">' + filtSel('fm', 'Todos os membros', S.data.membros.map(m => [m.id, m.nome])) + filtSel('fs', 'Todos os status', Object.keys(STATUS_FB)) + filtSel('ft', 'Todos os tipos', FB_TIPOS) + '</div>';
+  h += fs.length ? fs.map(f => fbItem(f, true)).join('') : '<div class="empty">Nenhum feedback encontrado.</div>';
+  v.innerHTML = h;
+}
+const FB_TIPOS = ['Mensal', 'Trimestral', 'Semestral', 'Pontual', 'Devolutiva de projeto', 'Autoavaliação'];
+function fbForm(f, onlyEvol) {
+  const isNew = !f.id;
+  const fields = onlyEvol ? [
+    { k: 'evolucao', l: 'Evolução observada após a conversa', t: 'ta', max: 4000, req: 1 }, { k: 'status', l: 'Status do acompanhamento', t: 'sel', o: Object.keys(STATUS_FB) }, { k: 'prazo_retorno', l: 'Novo prazo de retorno', t: 'date' }
+  ] : [
+    { k: 'membro_id', l: 'Membro', t: 'sel', o: S.data.membros.map(m => [m.id, m.nome]), req: 1, dis: !isNew },
+    { k: 'tipo', l: 'Tipo de feedback', t: 'sel', o: FB_TIPOS }, { k: 'data', l: 'Data', t: 'date', req: 1 }, { k: 'status', l: 'Status do acompanhamento', t: 'sel', o: Object.keys(STATUS_FB) },
+    { k: 'descricao', l: 'Descrição objetiva', t: 'ta', req: 1, max: 4000, help: 'Fatos e exemplos concretos. Evite julgamentos pessoais e informações sem fundamento.' },
+    { k: 'pontos_positivos', l: 'Pontos positivos', t: 'ta' }, { k: 'oportunidades', l: 'Oportunidades de desenvolvimento', t: 'ta' },
+    { k: 'acoes_acordadas', l: 'Ações acordadas', t: 'ta' }, { k: 'prazo_retorno', l: 'Prazo de retorno (quando necessário)', t: 'date' }
+  ];
+  formModal(onlyEvol ? 'Registrar evolução' : isNew ? 'Novo feedback' : 'Editar feedback', onlyEvol ? 'Membro: <b>' + esc((membro(f.membro_id) || {}).nome) + '</b>' : '', fields,
+    Object.assign({ data: today(), tipo: 'Mensal', status: 'Aberto', membro_id: S.route.id && membro(S.route.id) ? S.route.id : (S.data.membros[0] || {}).id }, f), o =>
+    act(() => isNew ? DB.insert('feedbacks', Object.assign({ id: uuid(), registrado_por: S.me.id }, o)) : DB.update('feedbacks', f.id, o), 'Feedback salvo.'),
+  { validate: o => o.data && o.prazo_retorno && o.prazo_retorno < o.data ? { prazo_retorno: 'O retorno deve ser depois da conversa.' } : null });
+}
+Object.assign(ACTIONS, {
+  newFb: d => fbForm(d.mid ? { membro_id: d.mid } : {}),
+  editFb: d => fbForm(S.data.feedbacks.find(x => x.id === d.id)),
+  evolFb: d => fbForm(S.data.feedbacks.find(x => x.id === d.id), true),
+  delFb: d => confirmBox('Excluir feedback', 'Confirme que a exclusão é necessária. Ela fica registrada na auditoria.', 'Excluir', () => act(() => DB.remove('feedbacks', d.id), 'Feedback excluído.'))
+});
+
+/* ---------- Cargos e funções ---------- */
+const CARGO_TIPOS = ['Entrada', 'Efetivação', 'Promoção', 'Mudança de cargo', 'Nova responsabilidade', 'Saída'];
+function cCargos(m) {
+  const cs = of('historico_cargos', m.id).sort((a, b) => a.data_inicio < b.data_inicio ? 1 : -1);
+  return '<div class="row between" style="margin-bottom:12px"><p class="small muted">Histórico de cargos, funções e responsabilidades.</p><button class="btn red no-print" data-act="newCargo" data-mid="' + m.id + '">' + ic('plus') + 'Registrar</button></div>' +
+    (cs.length ? '<div class="tw"><table><thead><tr><th>Início</th><th>Fim</th><th>Tipo</th><th>Cargo ou função</th><th>Responsabilidades</th><th class="no-print"></th></tr></thead><tbody>' + cs.map(c => '<tr><td>' + fmt(c.data_inicio) + '</td><td>' + (c.data_fim ? fmt(c.data_fim) : '<span class="pill p-ok">atual</span>') + '</td><td>' + esc(c.tipo) + '</td><td class="strong">' + esc(c.cargo) + '</td><td class="small">' + esc(c.responsabilidades || '') + '</td><td class="no-print"><div class="row nowrap"><button class="btn sm" data-act="editCargo" data-id="' + c.id + '">' + ic('edit') + '</button>' + (isDir() ? '<button class="btn sm ghost" data-act="delCargo" data-id="' + c.id + '" aria-label="Excluir">' + ic('trash') + '</button>' : '') + '</div></td></tr>').join('') + '</tbody></table></div>' : '<div class="empty">Nenhum registro.</div>');
+}
+function cargoForm(c) {
+  const isNew = !c.id;
+  formModal(isNew ? 'Registrar cargo ou função' : 'Editar registro', 'Promoções e mudanças aparecem na trajetória e no plano de carreira.', [
+    { k: 'tipo', l: 'Tipo', t: 'sel', o: CARGO_TIPOS }, { k: 'cargo', l: 'Cargo ou função', req: 1, max: 120 },
+    { k: 'data_inicio', l: 'Início', t: 'date', req: 1 }, { k: 'data_fim', l: 'Fim (deixe em branco se atual)', t: 'date' },
+    { k: 'responsabilidades', l: 'Responsabilidades', t: 'ta' }
+  ], Object.assign({ tipo: 'Mudança de cargo', data_inicio: today() }, c), async o => {
+    const ok = await act(() => isNew ? DB.insert('historico_cargos', Object.assign({ id: uuid(), membro_id: c.membro_id }, o)) : DB.update('historico_cargos', c.id, o), 'Registro salvo.');
+    const m = membro(c.membro_id);
+    if (ok && isNew && !o.data_fim && ['Promoção', 'Mudança de cargo', 'Efetivação'].includes(o.tipo) && m && m.cargo !== o.cargo)
+      confirmBox('Atualizar cargo atual?', 'Deseja atualizar o cargo atual de <b>' + esc(m.nome) + '</b> para <b>' + esc(o.cargo) + '</b>?', 'Atualizar', () => act(() => DB.update('membros', m.id, { cargo: o.cargo }), 'Cargo atual atualizado.'), false);
+    return ok;
+  }, { validate: o => dateOrder(o.data_inicio, o.data_fim, 'data_inicio', 'data_fim') });
+}
+Object.assign(ACTIONS, {
+  newCargo: d => cargoForm({ membro_id: d.mid }),
+  editCargo: d => cargoForm(S.data.historico_cargos.find(x => x.id === d.id)),
+  delCargo: d => confirmBox('Excluir registro', 'O registro sairá do histórico de cargos.', 'Excluir', () => act(() => DB.remove('historico_cargos', d.id), 'Registro excluído.'))
+});
+
+/* ---------- Cadastro de membros ---------- */
+const STATUS_LIST = Object.keys(STATUS_MEMBRO);
+function memberForm(m) {
+  const isNew = !m.id, lim = +cfg('limite_membros') || 25;
+  if (isNew && ativos().length >= lim) return toast('Limite de ' + lim + ' membros ativos atingido. Ajuste em Gestão de acessos.', true);
+  const f = [
+    { t: 'sec', l: 'Identificação' },
+    { k: 'nome', l: 'Nome completo', req: 1, full: 1, max: 120, minlen: 3 },
+    { k: 'cargo', l: 'Cargo atual', max: 120 }, { k: 'area', l: 'Área ou diretoria', max: 120 },
+    { k: 'curso', l: 'Curso', max: 120 }, { k: 'instituicao', l: 'Instituição de ensino', max: 160 },
+    { k: 'semestre', l: 'Semestre da faculdade', max: 20 }, { k: 'status', l: 'Status do membro', t: 'sel', o: STATUS_LIST },
+    { t: 'sec', l: 'Trajetória na Alfa' },
+    { k: 'data_entrada', l: 'Data de entrada na empresa júnior', t: 'date' }, { k: 'data_efetivacao', l: 'Data de efetivação', t: 'date' }
+  ];
+  if (isDir()) f.push({ k: 'padrinho_id', l: 'Responsável pelo apadrinhamento', t: 'sel', full: 1, o: [['', 'Sem responsável']].concat(responsaveis().map(p => [p.id, p.nome + ' — ' + ROLE[p.papel]])), help: 'Define quem acompanha e acessa os dados deste membro.' });
+  f.push({ k: 'observacoes', l: 'Observações importantes', t: 'ta', max: 2000, help: 'Somente informações profissionais necessárias. Não registre dados sensíveis aqui: use o módulo de Atenção, que tem níveis de acesso.' });
+  formModal(isNew ? 'Novo membro' : 'Editar cadastro', isNew ? 'Vagas: ' + ativos().length + ' de ' + lim + ' ocupadas.' : '', f, Object.assign({ status: 'Ativo', curso: '', padrinho_id: '' }, m), async o => {
+    if (o.padrinho_id === '') o.padrinho_id = null;
+    if (!isNew && !isDir()) delete o.padrinho_id;
+    const id = m.id || uuid();
+    const ok = await act(async () => {
+      if (isNew) {
+        await DB.insert('membros', Object.assign({ id }, o));
+        if (o.data_entrada) await DB.insert('historico_cargos', { id: uuid(), membro_id: id, tipo: 'Entrada', cargo: o.cargo || 'Trainee', data_inicio: o.data_entrada, data_fim: o.data_efetivacao || null });
+        if (o.data_efetivacao) await DB.insert('historico_cargos', { id: uuid(), membro_id: id, tipo: 'Efetivação', cargo: o.cargo || 'Membro efetivado', data_inicio: o.data_efetivacao });
+      } else await DB.update('membros', id, o);
+    }, isNew ? 'Membro cadastrado.' : 'Cadastro atualizado.');
+    if (ok && isNew) go('#/membros/' + id);
+    return ok;
+  }, { validate: o => dateOrder(o.data_entrada, o.data_efetivacao, 'data_entrada', 'data_efetivacao', 'A efetivação deve ser posterior à entrada.') });
+}
+function transferForm(m) {
+  formModal('Transferir responsável', 'O acesso do responsável atual é revogado imediatamente e o novo responsável passa a ver o histórico de desenvolvimento. Registros de Atenção de nível 2 não acompanham a transferência: precisam ser recompartilhados pela diretoria.', [
+    { k: 'padrinho_id', l: 'Novo responsável', t: 'sel', req: 1, full: 1, o: [['', 'Selecione…']].concat(responsaveis().filter(p => p.id !== m.padrinho_id).map(p => [p.id, p.nome + ' — ' + ROLE[p.papel] + ' (' + plural(S.data.membros.filter(x => x.padrinho_id === p.id).length, 'afilhado', 'afilhados') + ')'])) }
+  ], {}, o => act(() => DB.update('membros', m.id, { padrinho_id: o.padrinho_id }), 'Responsável alterado. Permissões atualizadas.'), { save: 'Transferir' });
+}
+Object.assign(ACTIONS, {
+  newMember: () => memberForm({}),
+  editMember: d => memberForm(membro(d.id)),
+  transferMember: d => transferForm(membro(d.id)),
+  delMember: d => { const m = membro(d.id); confirmBox('Excluir ' + m.nome + '?', 'Todos os registros do membro (PDI, carreira, conquistas, feedbacks e atenção) serão apagados. Use apenas para descarte previsto na política de retenção. Para quem saiu da Alfa, prefira o status “Desligado” ou “Alumni”. Faça um backup antes.', 'Excluir definitivamente', async () => { await act(() => DB.remove('membros', d.id), 'Membro excluído.'); go('#/membros'); }); }
+});
+
+/* =====================================================================
+   7. ATENÇÃO E ACOMPANHAMENTO INDIVIDUAL
+   ===================================================================== */
+const AT_CATS = ['Ponto de atenção', 'Necessidade de apoio', 'Adaptação', 'Acompanhamento pendente', 'Plano de acompanhamento'];
+async function loadAtMember(mid) {
+  const box = $('#atBox'); if (!box) return;
+  try { const rows = await DB.rpc('atencao_listar', { p_membro: mid }); S.atMember = { mid, rows }; box.innerHTML = atList(rows, false); }
+  catch (e) { box.innerHTML = noAccess(friendly(e)); }
+}
+function cAtencaoMembro(m) {
+  return atIntro() + '<div class="row between" style="margin:12px 0"><span class="small muted">' + (isDir() ? 'Você vê todos os níveis.' : 'Você vê apenas os registros de nível 3 e os de nível 2 compartilhados com você.') + '</span>' + (isDir() ? '<button class="btn red no-print" data-act="newAt" data-mid="' + m.id + '">' + ic('plus') + 'Novo registro</button>' : '') + '</div><div id="atBox"><div class="loading" style="min-height:120px">Carregando registros autorizados…</div></div>';
+}
+function atIntro() {
+  return '<div class="note dark small">' + ic('lock', 'style="width:14px;height:14px;vertical-align:-2px"') + ' <b>Área confidencial.</b> Separada do PDI e das métricas: nada aqui entra em indicadores. Cada consulta é registrada na auditoria. Registre só o necessário, de forma objetiva e respeitosa; não peça diagnósticos ou detalhes íntimos.</div>';
+}
+function atList(rows, showMember) {
+  if (!rows.length) return '<div class="empty">' + (isDir() ? 'Nenhum registro.' : 'Nenhum registro compartilhado com você.') + '</div>';
+  const t = today();
+  return rows.map(a => '<div class="item"><div class="row between nowrap" style="align-items:flex-start"><div style="min-width:0">' + (showMember ? '<a class="small strong" href="#/membros/' + a.membro_id + '/atencao">' + esc(a.membro_nome) + '</a>' : '') + '<h4>' + esc(a.titulo) + '</h4><div class="row small" style="margin-top:6px">' + lvl(a.nivel) + pill(a.status, STATUS_AT) + '<span class="pill nodot">' + esc(a.categoria) + '</span>' + (a.prazo_revisao && a.prazo_revisao < t && a.status !== 'Encerrado' ? '<span class="pill p-warn">revisão vencida</span>' : '') + (a.data_descarte && a.data_descarte < t ? '<span class="pill p-red">descarte vencido</span>' : '') + '</div></div>' +
+    (isDir() ? '<div class="acts no-print"><button class="btn sm" data-act="newProv" data-id="' + a.id + '">Providência</button><button class="btn sm" data-act="editAt" data-id="' + a.id + '" aria-label="Editar">' + ic('edit') + '</button><button class="btn sm ghost" data-act="delAt" data-id="' + a.id + '" aria-label="Excluir">' + ic('trash') + '</button></div>' : '') + '</div>' +
+    '<div class="kv">' + [['Descrição', a.descricao], ['Finalidade', a.finalidade], ['Plano de acompanhamento', a.plano_acao], ['Responsável pela ação', a.responsavel_acao], ['Prazo', a.prazo && fmt(a.prazo)], ['Próxima conversa', a.proxima_conversa && fmt(a.proxima_conversa)], ['Revisão do registro', a.prazo_revisao && fmt(a.prazo_revisao)], ['Descarte previsto', a.data_descarte && fmt(a.data_descarte)], ['Compartilhado com', a.nivel === 2 ? pnome(a.compartilhar_com) : null], ['Registrado', fmt(String(a.criado_em).slice(0, 10)) + ' por ' + pnome(a.criado_por)]].filter(x => x[1]).map(x => '<div><span>' + x[0] + '</span>' + esc(x[1]) + '</div>').join('') + '</div>' +
+    (a.providencias && a.providencias.length ? '<div style="margin-top:12px;border-top:1px solid var(--line2);padding-top:10px"><div class="small strong" style="margin-bottom:6px">Histórico de providências</div>' + a.providencias.map(p => '<div class="small" style="padding:4px 0"><b>' + fmt(p.data) + '</b> — ' + esc(p.medida) + (p.resultado ? ' <span class="muted">→ ' + esc(p.resultado) + '</span>' : '') + '</div>').join('') + '</div>' : '') + '</div>').join('');
+}
+async function vAtencao(v) {
+  head('Atenção e acompanhamento individual', isDir() ? 'Painel confidencial da diretoria' : 'Somente registros autorizados para você', isDir() ? '<button class="btn red" data-act="newAt">' + ic('plus') + 'Novo registro</button>' : '');
+  if (!S.at) {
+    v.innerHTML = atIntro() + '<div class="loading" style="min-height:200px">Carregando registros autorizados…</div>';
+    try { S.at = await DB.rpc('atencao_listar', { p_membro: null }); } catch (e) { v.innerHTML = atIntro() + noAccess(friendly(e)); return; }
+    if (S.route.page !== 'atencao') return;
+  }
+  const all = S.at, t = today(), t7 = addDays(t, 7), open = all.filter(a => a.status !== 'Encerrado');
+  const rows = all.filter(a => (!S.filt.am || a.membro_id === S.filt.am) && (!S.filt.as || a.status === S.filt.as) && (!S.filt.an || String(a.nivel) === S.filt.an) && (!S.filt.ac || a.categoria === S.filt.ac));
+  const agenda = open.filter(a => a.proxima_conversa || a.prazo || a.prazo_revisao).map(a => ({ a, d: [a.proxima_conversa, a.prazo, a.prazo_revisao].filter(Boolean).sort()[0] })).sort((x, y) => x.d < y.d ? -1 : 1);
+  const provs = [].concat(...all.map(a => (a.providencias || []).map(p => Object.assign({ membro: a.membro_nome, titulo: a.titulo }, p)))).sort((a, b) => a.data < b.data ? 1 : -1);
+  let h = atIntro() + '<div class="grid g4 mt">' + kpi(open.length, 'Acompanhamentos em aberto', '', 'k-red', 'shield') + kpi(open.filter(a => a.proxima_conversa && a.proxima_conversa >= t && a.proxima_conversa <= t7).length, 'Conversas nos próximos 7 dias', '', 'k-info', 'cal') +
+    kpi(open.filter(a => a.plano_acao).length, 'Ações de suporte não concluídas', '', 'k-pur', 'clock') + kpi(open.filter(a => a.prazo_revisao && a.prazo_revisao < t).length + (isDir() ? ' · ' + all.filter(a => a.data_descarte && a.data_descarte < t).length : ''), isDir() ? 'Revisões vencidas · descartes vencidos' : 'Registros com revisão vencida', '', 'k-warn', 'alert') + '</div>';
+  h += '<div class="card mt"><div class="hd"><h3>Próximas conversas e prazos</h3></div>' + (agenda.length ? '<div class="tw"><table><thead><tr><th>Membro</th><th>Registro</th><th>Próxima conversa</th><th>Prazo de retorno</th><th>Revisão</th><th>Nível</th></tr></thead><tbody>' + agenda.map(x => '<tr><td><a href="#/membros/' + x.a.membro_id + '/atencao">' + esc(x.a.membro_nome) + '</a></td><td>' + esc(x.a.titulo) + '</td><td>' + dl(x.a.proxima_conversa) + '</td><td>' + dl(x.a.prazo) + '</td><td>' + dl(x.a.prazo_revisao) + '</td><td>' + x.a.nivel + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Nada agendado.</p>') + '</div>';
+  h += '<div class="filters mt">' + filtSel('am', 'Todos os membros', [...new Map(all.map(a => [a.membro_id, a.membro_nome])).entries()]) + filtSel('as', 'Todos os status', Object.keys(STATUS_AT)) + (isDir() ? filtSel('an', 'Todos os níveis', [['1', 'Nível 1'], ['2', 'Nível 2'], ['3', 'Nível 3']]) : '') + filtSel('ac', 'Todas as categorias', AT_CATS) + '</div>';
+  h += atList(rows, true);
+  h += '<div class="card mt"><div class="hd"><h3>Histórico das providências adotadas</h3></div>' + (provs.length ? '<div class="tw"><table><thead><tr><th>Data</th><th>Membro</th><th>Registro</th><th>Medida</th><th>Resultado</th></tr></thead><tbody>' + provs.map(p => '<tr><td>' + fmt(p.data) + '</td><td>' + esc(p.membro) + '</td><td>' + esc(p.titulo) + '</td><td class="small">' + esc(p.medida) + '</td><td class="small">' + esc(p.resultado || '—') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Nenhuma providência registrada.</p>') + '</div>';
+  v.innerHTML = h;
+}
+const dl = d => d ? '<span class="pill nodot ' + (d < today() ? 'p-red' : d <= addDays(today(), 7) ? 'p-warn' : '') + '">' + fmt(d) + '</span>' : '—';
+function atForm(a) {
+  const isNew = !a.id;
+  formModal(isNew ? 'Novo registro de acompanhamento' : 'Editar registro', 'Registre somente o necessário para oferecer apoio. Não é preciso diagnóstico nem detalhes íntimos para que o membro receba suporte. Dados sensíveis (saúde, religião, vida sexual, origem racial ou étnica, opinião política etc.) só com necessidade clara e, de preferência, com o conhecimento do membro.', [
+    { k: 'membro_id', l: 'Membro', t: 'sel', req: 1, o: S.data.membros.map(m => [m.id, m.nome]), dis: !isNew },
+    { k: 'categoria', l: 'Tipo de registro', t: 'sel', o: AT_CATS },
+    { k: 'titulo', l: 'Título neutro', req: 1, full: 1, max: 120, minlen: 3, help: 'Aparece em listas: não inclua detalhes pessoais (ex.: “Ajuste de carga no período de provas”).' },
+    { k: 'descricao', l: 'Descrição objetiva', t: 'ta', max: 2000 }, { k: 'finalidade', l: 'Finalidade do registro', req: 1, full: 1, max: 500, help: 'Por que esta informação precisa ser guardada?' },
+    { k: 'plano_acao', l: 'Plano de acompanhamento (ações acordadas)', t: 'ta' },
+    { k: 'responsavel_acao', l: 'Responsável pelas ações', max: 120 }, { k: 'status', l: 'Status', t: 'sel', o: Object.keys(STATUS_AT) },
+    { k: 'prazo', l: 'Prazo das ações', t: 'date' }, { k: 'proxima_conversa', l: 'Próxima conversa', t: 'date' },
+    { k: 'prazo_revisao', l: 'Revisar registro até', t: 'date', help: 'Em branco: ' + (cfg('revisao_atencao_dias') || 90) + ' dias.' }, { k: 'data_descarte', l: 'Descartar registro em', t: 'date', help: 'Política de retenção: defina quando a informação deixa de ser necessária.' },
+    { k: 'nivel', l: 'Nível de confidencialidade', t: 'sel', full: 1, o: [['1', 'Nível 1 — Restrito à diretoria'], ['2', 'Nível 2 — Compartilhado com o responsável atual'], ['3', 'Nível 3 — Acompanhamento geral (responsável atual vê)']], help: 'Nível 2 é compartilhado com quem é o responsável no momento e deixa de ser visível se o membro for transferido.' }
+  ], Object.assign({ categoria: 'Ponto de atenção', status: 'Acompanhamento necessário', nivel: 1, membro_id: S.route.id && membro(S.route.id) ? S.route.id : (S.data.membros[0] || {}).id }, a, { nivel: String(a.nivel || 1) }), o => {
+    o.nivel = +o.nivel;
+    const mid = isNew ? o.membro_id : a.membro_id, m = membro(mid);
+    o.compartilhar_com = o.nivel === 2 ? m.padrinho_id : null;
+    const row = Object.assign({}, o); delete row.membro_nome;
+    return act(async () => { if (isNew) await DB.insert('atencao', Object.assign({ id: uuid() }, row)); else await DB.update('atencao', a.id, row); S.at = null; }, 'Registro salvo.').then(ok => { if (ok && S.route.tab === 'atencao') loadAtMember(mid); return ok; });
+  }, {
+    validate: o => {
+      const m = membro(o.membro_id || a.membro_id);
+      if (o.nivel === '2' && (!m || !m.padrinho_id)) return { nivel: 'Este membro não tem responsável: use nível 1 ou 3.' };
+      return null;
+    }
+  });
+}
+function provForm(at) {
+  formModal('Registrar providência', 'Registro: <b>' + esc(at.titulo) + '</b>', [
+    { k: 'data', l: 'Data', t: 'date', req: 1 }, { k: 'medida', l: 'Medida adotada', req: 1, full: 1, max: 1000 }, { k: 'resultado', l: 'Resultado', t: 'ta', max: 1000 }
+  ], { data: today() }, o => act(async () => { await DB.insert('atencao_providencias', Object.assign({ id: uuid(), atencao_id: at.id }, o)); S.at = null; }, 'Providência registrada.').then(ok => { if (ok && S.route.tab === 'atencao') loadAtMember(at.membro_id); return ok; }));
+}
+const findAt = id => (S.at || []).concat(S.atMember ? S.atMember.rows : []).find(x => x.id === id);
+Object.assign(ACTIONS, {
+  newAt: d => atForm(d.mid ? { membro_id: d.mid } : {}),
+  editAt: d => atForm(findAt(d.id)),
+  newProv: d => provForm(findAt(d.id)),
+  delAt: d => confirmBox('Excluir registro confidencial', 'Use para descarte previsto ou correção. A auditoria guarda que houve exclusão, sem o conteúdo.', 'Excluir', async () => { const a = findAt(d.id); await act(async () => { await DB.remove('atencao', d.id); S.at = null; }, 'Registro excluído.'); if (S.route.tab === 'atencao') loadAtMember(a.membro_id); })
+});
+
+/* =====================================================================
+   8. INDICADORES E RELATÓRIOS
+   ===================================================================== */
+function vIndicadores(v) {
+  const sel = S.filt.im && membro(S.filt.im) ? membro(S.filt.im) : null;
+  const ms = sel ? [sel] : ativos(), ids = new Set(ms.map(m => m.id));
+  head('Indicadores e relatórios', sel ? 'Evolução individual de ' + sel.nome : isDir() ? 'Panorama da DGP (membros ativos)' : 'Somente seus afilhados', '<button class="btn" data-act="expInd">' + ic('download') + 'Exportar CSV</button>');
+  const metas = S.data.pdi_metas.filter(g => ids.has(g.membro_id)), cnt = s => metas.filter(g => g.status === s).length;
+  const pcts = ms.map(m => pct(m.id)).filter(p => p != null), media = pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null;
+  const et = S.data.carreira_etapas.filter(e => ids.has(e.membro_id));
+  const fbs = S.data.feedbacks.filter(f => ids.has(f.membro_id));
+  const pendFb = fbs.filter(f => f.status !== 'Concluído' && f.acoes_acordadas).length, pendMeta = metas.filter(g => ['Não iniciada', 'Em andamento', 'Atrasada'].includes(g.status)).length;
+  const comp = {}; metas.filter(g => g.status !== 'Suspensa').forEach(g => { const k = g.competencia.trim(); comp[k] = comp[k] || { t: 0, c: 0 }; comp[k].t++; if (g.status === 'Concluída') comp[k].c++; });
+  let h = '<div class="filters"><select class="inp" data-filt="im" aria-label="Escopo"><option value="">' + (isDir() ? 'Toda a DGP' : 'Todos os meus afilhados') + '</option>' + S.data.membros.map(m => '<option value="' + m.id + '"' + (S.filt.im === m.id ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select>' + (sel ? '<button class="btn" data-go="#/relatorio/' + sel.id + '">' + ic('file') + 'Relatório individual</button>' : '') + '</div>';
+  h += '<div class="grid g4">' + kpi(media == null ? '—' : media + '%', sel ? 'Conclusão do PDI' : 'Conclusão média do PDI', 'Concluídas ÷ metas não suspensas', 'k-red', 'target') + kpi(cnt('Concluída'), 'Metas concluídas', '', 'k-ok', 'check') + kpi(cnt('Em andamento'), 'Metas em andamento', '', 'k-info', 'clock') + kpi(metas.filter(atrasada).length, 'Metas atrasadas', 'Inclui prazos vencidos', 'k-warn', 'alert') +
+    kpi(S.data.conquistas.filter(c => ids.has(c.membro_id)).length, 'Conquistas registradas', '', 'k-pur', 'trophy') + kpi(et.filter(e => e.alcancada).length + ' / ' + et.length, 'Etapas de carreira alcançadas', '', 'k-teal', 'path') + kpi(fbs.length, 'Feedbacks realizados', '', 'k-dark', 'chat') + kpi(pendFb + pendMeta, 'Ações de desenvolvimento pendentes', pendMeta + ' metas abertas · ' + pendFb + ' ações de feedback', 'k-red', 'clock') + '</div>';
+  h += '<div class="grid g2 mt"><div class="card"><div class="hd"><h3>Evolução ao longo do tempo</h3><span class="muted">últimos 12 meses</span></div>' + evoChart(ms) + '</div>' +
+    '<div class="card"><div class="hd"><h3>Metas por status</h3></div>' + stack([{ l: 'Concluída', v: cnt('Concluída'), c: '#17804D' }, { l: 'Em andamento', v: cnt('Em andamento'), c: '#2D63D8' }, { l: 'Não iniciada', v: cnt('Não iniciada'), c: '#C9C8D6' }, { l: 'Atrasada', v: cnt('Atrasada'), c: '#D3122B' }, { l: 'Suspensa', v: cnt('Suspensa'), c: '#E0A42E' }]) +
+    '<h3 style="font-size:15px;margin:20px 0 8px">Evolução das competências</h3><p class="small muted" style="margin-bottom:6px">Metas concluídas ÷ metas registradas por competência.</p>' + hbars(Object.keys(comp).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(k => ({ l: k, v: comp[k].c, d: comp[k].c + '/' + comp[k].t, cls: 'ok' })), { max: Math.max(1, ...Object.values(comp).map(x => x.t)) }) + '</div></div>';
+  if (!sel) h += '<div class="card mt"><div class="hd"><h3>Conclusão do PDI por membro</h3><span class="muted">ordem alfabética — não é ranking</span></div>' + hbars(ms.map(m => ({ l: m.nome, v: pct(m.id) || 0, d: pctLbl(pct(m.id)) })), { max: 100 }) + '</div>';
+  h += '<div class="note mt small"><b>Como ler.</b> Os indicadores usam apenas registros cadastrados: nada é estimado ou preenchido automaticamente. O percentual não pondera complexidade nem qualidade e não deve, sozinho, decidir promoção, permanência ou reconhecimento. Informações do módulo de Atenção nunca entram nestes números.</div>';
+  v.innerHTML = h;
+}
+ACTIONS.expInd = async () => {
+  const ms = S.filt.im && membro(S.filt.im) ? [membro(S.filt.im)] : ativos();
+  const rows = ms.map(m => { const g = of('pdi_metas', m.id), et = of('carreira_etapas', m.id); return { nome: m.nome, cargo: m.cargo, resp: pnome(m.padrinho_id), pct: pct(m.id), tot: g.length, conc: g.filter(x => x.status === 'Concluída').length, and: g.filter(x => x.status === 'Em andamento').length, atr: g.filter(atrasada).length, susp: g.filter(x => x.status === 'Suspensa').length, conq: of('conquistas', m.id).length, fb: of('feedbacks', m.id).length, et: et.filter(e => e.alcancada).length + '/' + et.length }; });
+  await exportCSV('indicadores', 'alfa-pessoas-indicadores', [['Membro', 'nome'], ['Cargo', 'cargo'], ['Responsável', 'resp'], ['Conclusão do PDI (%)', r => r.pct == null ? '' : r.pct], ['Metas', 'tot'], ['Concluídas', 'conc'], ['Em andamento', 'and'], ['Atrasadas', 'atr'], ['Suspensas', 'susp'], ['Conquistas', 'conq'], ['Feedbacks', 'fb'], ['Etapas de carreira', 'et']], rows, S.filt.im || null);
+};
+
+/* ---------- relatório individual (impressão / PDF) ---------- */
+function reportHTML(m) {
+  const sec = (t, b) => '<section style="margin-top:22px"><h2 style="font-size:17px;border-bottom:2px solid #D3122B;padding-bottom:4px">' + t + '</h2>' + b + '</section>';
+  const tbl = (cols, rows) => rows.length ? '<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px"><thead><tr>' + cols.map(c => '<th style="text-align:left;border-bottom:1px solid #ccc;padding:5px">' + c[0] + '</th>').join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + cols.map(c => '<td style="border-bottom:1px solid #eee;padding:5px;vertical-align:top">' + esc(typeof c[1] === 'function' ? c[1](r) : r[c[1]]) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' : '<p style="color:#777">Sem registros.</p>';
+  const pl = S.data.carreira_planos.find(c => c.membro_id === m.id) || {};
+  return '<div style="font:13.5px/1.5 Inter,system-ui,sans-serif;color:#17161E;max-width:860px;margin:0 auto">' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #17161E;padding-bottom:10px"><div><div style="font:700 13px Space Grotesk,sans-serif;color:#D3122B">ALFA PESSOAS · RELATÓRIO INDIVIDUAL</div><h1 style="font-size:26px;margin:4px 0 0">' + esc(m.nome) + '</h1><div>' + esc([m.cargo, m.area, m.status].filter(Boolean).join(' · ')) + '</div></div><div style="text-align:right;font-size:12px;color:#555">Gerado em ' + fmt(today()) + '<br>por ' + esc(S.me.nome) + '<br><b>Uso interno da DGP</b></div></div>' +
+    sec('Cadastro', tbl([['Campo', 0], ['Informação', 1]], [['Curso / instituição', [m.curso, m.instituicao].filter(Boolean).join(' — ')], ['Semestre', m.semestre], ['Entrada na Alfa', fmt(m.data_entrada)], ['Efetivação', fmt(m.data_efetivacao)], ['Responsável', pnome(m.padrinho_id)], ['Observações', m.observacoes]].map(x => ({ 0: x[0], 1: x[1] || '—' })))) +
+    sec('PDI — ' + pctLbl(pct(m.id)) + ' concluído', tbl([['Objetivo', 'objetivo'], ['Competência', 'competencia'], ['Meta', 'meta'], ['Prazo', r => fmt(r.prazo)], ['Status', 'status'], ['Evidências', 'evidencias']], of('pdi_metas', m.id))) +
+    sec('Plano de carreira', tbl([['Campo', 0], ['Informação', 1]], [['Pretende', pl.cargos_pretendidos], ['Competências necessárias', pl.competencias_necessarias], ['Requisitos', pl.requisitos], ['Metas profissionais', pl.metas_profissionais], ['Prazo estimado', pl.prazo_estimado]].map(x => ({ 0: x[0], 1: x[1] || '—' }))) + tbl([['Etapa', 'titulo'], ['Situação', r => r.alcancada ? 'Alcançada em ' + fmt(r.data_alcance) : 'Previsão ' + fmt(r.prazo_estimado)]], of('carreira_etapas', m.id).sort((a, b) => a.ordem - b.ordem))) +
+    sec('Cargos e funções', tbl([['Início', r => fmt(r.data_inicio)], ['Tipo', 'tipo'], ['Cargo', 'cargo'], ['Fim', r => fmt(r.data_fim)]], of('historico_cargos', m.id).sort((a, b) => a.data_inicio < b.data_inicio ? -1 : 1))) +
+    sec('Conquistas', tbl([['Data', r => fmt(r.data)], ['Descrição', 'descricao'], ['Resultados', 'resultados'], ['Competências', 'competencias']], of('conquistas', m.id).sort((a, b) => a.data < b.data ? 1 : -1))) +
+    sec('Feedbacks', tbl([['Data', r => fmt(r.data)], ['Tipo', 'tipo'], ['Descrição', 'descricao'], ['Ações acordadas', 'acoes_acordadas'], ['Status', 'status']], of('feedbacks', m.id).sort((a, b) => a.data < b.data ? 1 : -1))) +
+    '<p style="margin-top:22px;font-size:11.5px;color:#666">Este relatório não inclui informações do módulo de Atenção e Acompanhamento Individual. Contém dados pessoais: compartilhe apenas com quem precisa, para a finalidade de desenvolvimento do membro (LGPD).</p></div>';
+}
+function vRelatorio(v) {
+  const m = membro(S.route.id);
+  head('Relatório individual', m ? m.nome : '', m ? '<button class="btn" data-go="#/membros/' + m.id + '">' + ic('back') + 'Voltar</button><button class="btn" data-act="dlReport" data-id="' + m.id + '">' + ic('download') + 'Baixar HTML</button><button class="btn red" data-act="printReport" data-id="' + m.id + '">' + ic('print') + 'Imprimir / PDF</button>' : '');
+  v.innerHTML = m ? '<div class="card" style="padding:28px">' + reportHTML(m) + '</div>' : noAccess();
+}
+Object.assign(ACTIONS, {
+  printReport: async d => { try { await DB.rpc('registrar_exportacao', { p_tipo: 'relatório individual', p_escopo: 'impressão', p_qtd: 1, p_membro: d.id }); } catch (e) { return toast(friendly(e), true); } window.print(); },
+  dlReport: async d => { const m = membro(d.id); try { await DB.rpc('registrar_exportacao', { p_tipo: 'relatório individual', p_escopo: 'html', p_qtd: 1, p_membro: d.id }); } catch (e) { return toast(friendly(e), true); } saveFile('relatorio-' + norm(m.nome).replace(/\W+/g, '-') + '-' + today() + '.html', '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório — ' + esc(m.nome) + '</title><body style="padding:24px">' + reportHTML(m) + '</body></html>', 'text/html;charset=utf-8'); }
+});
+
+/* =====================================================================
+   9. GESTÃO DE ACESSOS (somente diretoria)
+   ===================================================================== */
+async function vAcessos(v) {
+  if (!isDir()) { v.innerHTML = noAccess('Área exclusiva da diretoria.'); return; }
+  head('Gestão de acessos', 'Usuários, vínculos de apadrinhamento, configurações e auditoria', DB.demo ? '<button class="btn red" data-act="newUserDemo">' + ic('plus') + 'Novo usuário</button>' : '');
+  const ps = S.data.perfis.slice().sort((a, b) => (a.papel === 'pendente' ? 0 : 1) - (b.papel === 'pendente' ? 0 : 1) || a.nome.localeCompare(b.nome, 'pt-BR'));
+  let h = DB.demo ? '' : '<div class="note small"><b>Como criar contas:</b> no painel do Supabase, abra <i>Authentication → Users → Add user</i> (ou <i>Invite</i>). A conta aparece aqui como “Aguardando liberação”; defina o perfil e ela passa a ter acesso. Para encerrar o acesso de alguém, desative a conta: o bloqueio vale na próxima requisição.</div>';
+  h += '<div class="card mt"><div class="hd"><h3>Usuários</h3><span class="muted">Ninguém altera o próprio perfil</span></div><div class="tw"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Afilhados</th><th>Acesso</th></tr></thead><tbody>' +
+    ps.map(p => { const self = p.id === S.me.id, n = S.data.membros.filter(m => m.padrinho_id === p.id).length;
+      return '<tr><td><div class="row nowrap">' + avatar(p.nome, 'sm') + '<b>' + esc(p.nome) + '</b>' + (self ? '<span class="pill nodot">você</span>' : '') + '</div></td><td class="small">' + esc(p.email || '') + '</td><td>' + (self ? esc(ROLE[p.papel]) : '<select class="inp" style="min-height:32px;padding:4px 8px;width:auto" data-papel="' + p.id + '" aria-label="Perfil de ' + esc(p.nome) + '">' + Object.keys(ROLE).map(r => '<option value="' + r + '"' + (r === p.papel ? ' selected' : '') + '>' + ROLE[r] + '</option>').join('') + '</select>') + '</td><td>' + n + '</td><td>' + (self ? '<span class="pill p-ok">ativo</span>' : '<button class="btn sm ' + (p.ativo ? '' : 'red') + '" data-act="toggleAtivo" data-id="' + p.id + '">' + (p.ativo ? 'Desativar' : 'Reativar') + '</button>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  const rs = responsaveis();
+  h += '<div class="card mt"><div class="hd"><h3>Vínculos de apadrinhamento</h3><span class="muted">média recomendada: cerca de 5 afilhados por responsável (configurável)</span></div>' + hbars(rs.map(p => ({ l: p.nome, v: S.data.membros.filter(m => m.padrinho_id === p.id && !['Desligado', 'Alumni'].includes(m.status)).length }))) +
+    '<div class="tw mt"><table><thead><tr><th>Membro</th><th>Status</th><th>Responsável</th></tr></thead><tbody>' + S.data.membros.map(m => '<tr><td>' + esc(m.nome) + '</td><td>' + pill(m.status, STATUS_MEMBRO) + '</td><td><select class="inp" style="min-height:32px;padding:4px 8px" data-vinc="' + m.id + '" aria-label="Responsável por ' + esc(m.nome) + '"><option value="">Sem responsável</option>' + rs.map(p => '<option value="' + p.id + '"' + (p.id === m.padrinho_id ? ' selected' : '') + '>' + esc(p.nome) + '</option>').join('') + (m.padrinho_id && !rs.some(p => p.id === m.padrinho_id) ? '<option selected value="' + m.padrinho_id + '">' + esc(pnome(m.padrinho_id)) + ' (desativado)</option>' : '') + '</select></td></tr>').join('') + '</tbody></table></div></div>';
+  const vh = (S.data.historico_vinculos || []).slice().sort((a, b) => a.alterado_em < b.alterado_em ? 1 : -1).filter(x => x.padrinho_anterior).slice(0, 15);
+  if (vh.length) h += '<div class="card mt"><div class="hd"><h3>Últimas transferências</h3></div><div class="tw"><table><thead><tr><th>Quando</th><th>Membro</th><th>De</th><th>Para</th><th>Por</th></tr></thead><tbody>' + vh.map(x => '<tr><td>' + fmtDT(x.alterado_em) + '</td><td>' + esc((membro(x.membro_id) || {}).nome || '—') + '</td><td>' + esc(pnome(x.padrinho_anterior)) + '</td><td>' + esc(pnome(x.padrinho_novo)) + '</td><td>' + esc(pnome(x.alterado_por)) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  h += '<div class="grid g2 mt"><div class="card"><div class="hd"><h3>Configurações</h3></div><form id="cfgForm" class="form">' +
+    '<div class="field full"><label for="c1">Nome do espaço</label><input id="c1" maxlength="80" value="' + esc(cfg('nome_espaco') || '') + '"></div>' +
+    '<div class="field"><label for="c2">Limite de membros ativos</label><input id="c2" type="number" min="1" max="200" value="' + esc(cfg('limite_membros') || 25) + '"></div>' +
+    '<div class="field"><label for="c3">Revisão de registros de Atenção (dias)</label><input id="c3" type="number" min="7" max="730" value="' + esc(cfg('revisao_atencao_dias') || 90) + '"></div>' +
+    '<div class="full"><button class="btn pri" type="submit">Salvar configurações</button></div></form></div>';
+  const au = (S.data.auditoria || []).filter(a => !S.filt.aa || a.acao === S.filt.aa);
+  h += '<div class="card"><div class="hd"><h3>Auditoria</h3><span class="muted">últimos 300 eventos · somente leitura</span></div><div class="filters">' + filtSel('aa', 'Todas as ações', ['consulta', 'criação', 'alteração', 'exclusão', 'exportação', 'backup', 'restauração']) + '</div>' +
+    '<div class="tw" style="max-height:420px;overflow:auto"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Onde</th></tr></thead><tbody>' + au.slice(0, 300).map(a => '<tr><td class="small">' + fmtDT(a.quando) + '</td><td class="small">' + esc(pnome(a.usuario_id)) + '</td><td>' + esc(a.acao) + '</td><td class="small">' + esc([TBL_NOME[a.tabela] || a.tabela, a.membro_id ? (membro(a.membro_id) || {}).nome : null, a.detalhes && a.detalhes.tipo, a.detalhes && a.detalhes.campos ? 'campos: ' + a.detalhes.campos.join(', ') : null].filter(Boolean).join(' · ') || '—') + '</td></tr>').join('') + '</tbody></table></div></div></div>';
+  v.innerHTML = h;
+  $('#cfgForm').onsubmit = async e => {
+    e.preventDefault();
+    const lim = parseInt($('#c2').value, 10), rev = parseInt($('#c3').value, 10), nm = $('#c1').value.trim();
+    if (!nm || !(lim >= 1 && lim <= 200) || !(rev >= 7 && rev <= 730)) return toast('Confira os valores: nome obrigatório, limite entre 1 e 200, revisão entre 7 e 730 dias.', true);
+    await act(async () => { await DB.update('configuracoes', 'nome_espaco', { valor: nm }, 'chave'); await DB.update('configuracoes', 'limite_membros', { valor: String(lim) }, 'chave'); await DB.update('configuracoes', 'revisao_atencao_dias', { valor: String(rev) }, 'chave'); }, 'Configurações salvas.');
+  };
+}
+const TBL_NOME = { membros: 'Membros', pdi_metas: 'PDI', carreira_planos: 'Plano de carreira', carreira_etapas: 'Etapas de carreira', conquistas: 'Conquistas', feedbacks: 'Feedbacks', historico_cargos: 'Cargos', atencao: 'Atenção', atencao_providencias: 'Providências', perfis: 'Usuários', configuracoes: 'Configurações' };
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.papel) {
+    const p = perfil(t.dataset.papel), novo = t.value; t.value = p.papel;
+    confirmBox('Alterar perfil de ' + p.nome, 'Novo perfil: <b>' + esc(ROLE[novo]) + '</b>. ' + (novo === 'diretor' ? 'Diretores veem todos os dados, inclusive os registros confidenciais de nível 1.' : novo === 'pendente' ? 'A pessoa perde o acesso a todos os dados.' : 'A pessoa verá apenas os membros vinculados a ela.'), 'Confirmar', () => act(() => DB.update('perfis', p.id, { papel: novo }), 'Perfil atualizado.'), novo === 'diretor');
+  }
+  if (t.dataset.vinc) {
+    const m = membro(t.dataset.vinc), novo = t.value || null; t.value = m.padrinho_id || '';
+    confirmBox('Alterar responsável de ' + m.nome, 'De <b>' + esc(m.padrinho_id ? pnome(m.padrinho_id) : 'ninguém') + '</b> para <b>' + esc(novo ? pnome(novo) : 'ninguém') + '</b>. O acesso anterior é revogado na hora; o histórico do membro é preservado.', 'Confirmar', () => act(() => DB.update('membros', m.id, { padrinho_id: novo }), 'Vínculo atualizado.'), false);
+  }
+});
+Object.assign(ACTIONS, {
+  toggleAtivo: d => { const p = perfil(d.id); confirmBox((p.ativo ? 'Desativar ' : 'Reativar ') + p.nome, p.ativo ? 'A pessoa perde o acesso a todos os dados imediatamente. Os afilhados continuam vinculados até você redistribuí-los.' : 'A pessoa volta a acessar os membros vinculados a ela.', p.ativo ? 'Desativar' : 'Reativar', () => act(() => DB.update('perfis', p.id, { ativo: !p.ativo }), 'Acesso atualizado.'), p.ativo); },
+  newUserDemo: () => formModal('Novo usuário (demonstração)', 'No Supabase, contas são criadas em Authentication → Users. Aqui simulamos o resultado: a conta nasce sem acesso até você definir o perfil.', [{ k: 'nome', l: 'Nome', req: 1, full: 1 }, { k: 'email', l: 'E-mail', t: 'email', req: 1, full: 1 }], {}, o => { DB._novoUsuario(o.nome, o.email); return act(async () => { }, 'Usuário criado. Defina o perfil na tabela.'); })
+});
+
+/* =====================================================================
+   10. BACKUP E EXPORTAÇÃO
+   ===================================================================== */
+async function exportCSV(tipo, file, cols, rows, mid) {
+  try { await DB.rpc('registrar_exportacao', { p_tipo: tipo, p_escopo: isDir() ? 'diretoria' : 'afilhados', p_qtd: rows.length, p_membro: mid || null }); }
+  catch (e) { return toast(friendly(e), true); }
+  await saveFile(file + '-' + today() + '.csv', toCSV(cols, rows), 'text/csv;charset=utf-8');
+  if (isDir()) { S.data.auditoria = await DB.audit(300); if (S.route.page === 'backup') render(); }
+}
+const nm = r => (membro(r.membro_id) || {}).nome;
+const EXPORTS = {
+  membros: ['Membros', 'Cadastro e responsável', () => S.data.membros, [['Nome', 'nome'], ['Cargo', 'cargo'], ['Área', 'area'], ['Semestre', 'semestre'], ['Curso', 'curso'], ['Instituição', 'instituicao'], ['Entrada', r => fmt(r.data_entrada)], ['Efetivação', r => fmt(r.data_efetivacao)], ['Status', 'status'], ['Responsável', r => pnome(r.padrinho_id)], ['Conclusão do PDI (%)', r => pct(r.id) == null ? '' : pct(r.id)], ['Observações', 'observacoes']]],
+  pdi: ['PDI', 'Todas as metas', () => S.data.pdi_metas, [['Membro', nm], ['Objetivo', 'objetivo'], ['Competência', 'competencia'], ['Meta', 'meta'], ['Ações', 'acoes'], ['Indicador', 'indicador'], ['Início', r => fmt(r.data_inicio)], ['Prazo', r => fmt(r.prazo)], ['Responsável', 'responsavel'], ['Status', 'status'], ['Evidências', 'evidencias'], ['Comentários', 'comentarios'], ['Última atualização', r => fmtDT(r.atualizado_em)]]],
+  carreira: ['Plano de carreira', 'Planos e etapas', () => S.data.carreira_etapas, [['Membro', nm], ['Ordem', 'ordem'], ['Etapa', 'titulo'], ['Descrição', 'descricao'], ['Previsão', r => fmt(r.prazo_estimado)], ['Alcançada', r => r.alcancada ? 'Sim' : 'Não'], ['Data', r => fmt(r.data_alcance)], ['Cargos pretendidos', r => (S.data.carreira_planos.find(c => c.membro_id === r.membro_id) || {}).cargos_pretendidos]]],
+  conquistas: ['Conquistas', 'Linha do tempo', () => S.data.conquistas, [['Membro', nm], ['Data', r => fmt(r.data)], ['Descrição', 'descricao'], ['Projeto', 'projeto'], ['Responsabilidades', 'responsabilidades'], ['Resultados', 'resultados'], ['Competências', 'competencias'], ['Reconhecimentos', 'reconhecimentos'], ['Evidências', 'evidencias'], ['Registrado por', r => pnome(r.registrado_por)]]],
+  feedbacks: ['Feedbacks', 'Histórico e ações', () => S.data.feedbacks, [['Membro', nm], ['Data', r => fmt(r.data)], ['Tipo', 'tipo'], ['Descrição', 'descricao'], ['Pontos positivos', 'pontos_positivos'], ['Oportunidades', 'oportunidades'], ['Ações acordadas', 'acoes_acordadas'], ['Prazo de retorno', r => fmt(r.prazo_retorno)], ['Status', 'status'], ['Evolução', 'evolucao'], ['Registrado por', r => pnome(r.registrado_por)]]],
+  cargos: ['Cargos e funções', 'Histórico de cargos', () => S.data.historico_cargos, [['Membro', nm], ['Tipo', 'tipo'], ['Cargo', 'cargo'], ['Responsabilidades', 'responsabilidades'], ['Início', r => fmt(r.data_inicio)], ['Fim', r => fmt(r.data_fim)]]]
+};
+function vBackup(v) {
+  head('Backup e exportação', isDir() ? 'Exportações, backups e restauração' : 'Exportações dos seus afilhados');
+  let h = '<div class="note small">' + (isDir() ? 'Exportações respeitam as mesmas permissões da tela e ficam registradas. ' : 'Você só consegue exportar dados dos membros vinculados a você. ') + 'Os arquivos CSV abrem no Excel e no Google Planilhas. Guarde-os em local com acesso restrito e apague cópias que não forem mais necessárias.</div>';
+  h += '<h3 style="margin:20px 0 10px;font-size:16px">Exportar dados</h3><div class="grid g3">' + Object.keys(EXPORTS).map(k => { const e = EXPORTS[k]; return '<div class="card"><div class="row between nowrap"><div><b>' + e[0] + '</b><p class="small muted">' + e[1] + ' · ' + plural(e[2]().length, 'registro', 'registros') + '</p></div><button class="btn sm" data-act="exp" data-k="' + k + '">' + ic('download') + 'CSV</button></div></div>'; }).join('') +
+    '<div class="card"><div class="row between nowrap"><div><b>Relatório individual</b><p class="small muted">PDF ou HTML de um membro</p></div><select class="inp" style="width:auto;min-height:32px;padding:4px 8px" data-nav-select aria-label="Escolher membro"><option value="#/backup">Membro…</option>' + S.data.membros.map(m => '<option value="#/relatorio/' + m.id + '">' + esc(m.nome) + '</option>').join('') + '</select></div></div></div>';
+  if (isDir()) {
+    h += '<h3 style="margin:24px 0 10px;font-size:16px">Somente diretoria</h3><div class="grid g3">' +
+      '<div class="card"><b>' + ic('shield', 'style="width:16px;height:16px;vertical-align:-3px"') + ' Atenção e acompanhamento</b><p class="small muted" style="margin:6px 0 12px">Exportação restrita: inclui registros confidenciais de todos os níveis.</p><button class="btn sm" data-act="expAt">' + ic('download') + 'Exportar CSV</button></div>' +
+      '<div class="card"><b>' + ic('download', 'style="width:16px;height:16px;vertical-align:-3px"') + ' Backup completo (JSON)</b><p class="small muted" style="margin:6px 0 8px">Todos os módulos. Use para guardar uma cópia e para restaurar registros.</p><label class="row nowrap small" style="margin-bottom:10px"><input type="checkbox" id="bkAt" style="accent-color:var(--red);width:16px;height:16px"> Incluir registros de Atenção</label><button class="btn sm pri" data-act="backup">Gerar backup</button></div>' +
+      '<div class="card"><b>' + ic('upload', 'style="width:16px;height:16px;vertical-align:-3px"') + ' Restaurar de um backup</b><p class="small muted" style="margin:6px 0 12px">Recria registros que existem no arquivo e foram apagados. Nunca sobrescreve nem apaga dados atuais.</p><label class="btn sm" for="rsFile">' + ic('upload') + 'Escolher arquivo</label><input id="rsFile" type="file" accept=".json,application/json" class="hide"></div></div>';
+    const ex = (S.data.auditoria || []).filter(a => ['exportação', 'backup', 'restauração'].includes(a.acao));
+    h += '<div class="card mt"><div class="hd"><h3>Histórico de exportações</h3></div>' + (ex.length ? '<div class="tw"><table><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Detalhes</th></tr></thead><tbody>' + ex.map(a => '<tr><td>' + fmtDT(a.quando) + '</td><td>' + esc(pnome(a.usuario_id)) + '</td><td>' + esc(a.acao) + '</td><td class="small">' + esc(a.acao === 'backup' ? (a.detalhes.inclui_atencao ? 'com Atenção' : 'sem Atenção') : a.acao === 'restauração' ? Object.entries(a.detalhes || {}).filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join(', ') || 'nada a restaurar' : [a.detalhes.tipo, a.detalhes.escopo, a.detalhes.quantidade != null ? a.detalhes.quantidade + ' registros' : null, a.membro_id ? (membro(a.membro_id) || {}).nome : null].filter(Boolean).join(' · ')) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted small">Nenhuma exportação registrada.</p>') + '</div>';
+  }
+  v.innerHTML = h;
+  const f = $('#rsFile'); if (f) f.onchange = restoreFile;
+}
+async function restoreFile(e) {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  let p; try { p = JSON.parse(await file.text()); if (p.app !== 'alfa-pessoas') throw 0; } catch (x) { return toast('Arquivo inválido. Use um backup gerado pelo Alfa Pessoas.', true); }
+  const n = (p.membros || []).length;
+  confirmBox('Restaurar backup', 'Arquivo de ' + fmtDT(p.gerado_em) + ' com ' + plural(n, 'membro', 'membros') + (p.inclui_atencao ? ' e registros de Atenção' : '') + '. Só serão recriados registros que não existem mais; nada atual será alterado.', 'Restaurar', async () => {
+    const res = await DB.rpc('restaurar_backup', { p });
+    await loadAll(); render();
+    const tot = Object.values(res || {}).reduce((a, b) => a + (+b || 0), 0);
+    toast(tot ? 'Restauração concluída: ' + tot + ' registros recriados.' : 'Nada a restaurar: todos os registros já existem.');
+  }, false);
+}
+Object.assign(ACTIONS, {
+  exp: d => { const e = EXPORTS[d.k]; exportCSV(e[0], 'alfa-pessoas-' + d.k, e[3], e[2]()); },
+  expAt: () => confirmBox('Exportar registros confidenciais', 'O arquivo terá informações de acompanhamento individual de todos os níveis. Guarde em local de acesso restrito e descarte quando não for mais necessário. A exportação fica registrada.', 'Exportar', async () => {
+    const rows = await DB.rpc('atencao_listar', { p_membro: null });
+    await exportCSV('atencao', 'alfa-pessoas-atencao-CONFIDENCIAL', [['Membro', 'membro_nome'], ['Nível', 'nivel'], ['Categoria', 'categoria'], ['Título', 'titulo'], ['Descrição', 'descricao'], ['Finalidade', 'finalidade'], ['Plano', 'plano_acao'], ['Responsável', 'responsavel_acao'], ['Prazo', r => fmt(r.prazo)], ['Próxima conversa', r => fmt(r.proxima_conversa)], ['Revisão', r => fmt(r.prazo_revisao)], ['Descarte', r => fmt(r.data_descarte)], ['Status', 'status'], ['Providências', r => (r.providencias || []).map(p => fmt(p.data) + ': ' + p.medida + (p.resultado ? ' → ' + p.resultado : '')).join(' | ')]], rows);
+  }),
+  backup: async () => {
+    const inc = $('#bkAt') && $('#bkAt').checked;
+    try { const b = await DB.rpc('backup_completo', { p_incluir_atencao: !!inc }); await saveFile('alfa-pessoas-backup-' + (inc ? 'COM-ATENCAO-' : '') + today() + '.json', JSON.stringify(b, null, 2), 'application/json'); S.data.auditoria = await DB.audit(300); render(); }
+    catch (e) { toast(friendly(e), true); }
+  }
+});
+
+boot();
+
+</script>
+</body>
+</html>
